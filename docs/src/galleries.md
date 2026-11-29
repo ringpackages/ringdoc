@@ -38,7 +38,7 @@ Each card has the name of the sample (made from the file name: `02_color_wheel.r
 ## The screenshots
 
 ```
-ring path/to/ringdoc/cli.ring shoot [docproject.ring] [gallery ...] [--missing]
+ring path/to/ringdoc/ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]
 ```
 
 starts each program, waits for its window, captures it and closes the program. `--missing` leaves the samples that have a screenshot already, and gallery names limit the work to those galleries. Then `build` shows the pictures.

@@ -2,7 +2,7 @@
 #
 # Starts the program, waits for its window, copies the window with PrintWindow, crops it to the frame that Windows draws (without the invisible border)
 # and closes the program. The PNG is written by GDI+. Install ring-cffi first: ringpm install ring-cffi from ysdragon.
-# This file is loaded by `ring cli.ring shoot`, not by ringdoc.ring (it needs cffi.ring).
+# This file is loaded by `ring ringdoc.ring shoot`, not by ringdoclib.ring (it needs cffi.ring).
 
 load "cffi.ring"
 

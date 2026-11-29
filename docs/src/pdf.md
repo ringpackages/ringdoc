@@ -6,7 +6,7 @@ lead: One PDF of all the pages, with a cover, contents and bookmarks.
 ## Make it
 
 ```
-ring path/to/ringdoc/cli.ring pdf
+ring path/to/ringdoc/ringdoc.ring pdf
 ```
 
 The site is built first when its pages are missing. The files are `<output>/pdf/<name>-documentation.html` and `.pdf`. The PDF is printed by headless Chrome or Edge; without one, only the HTML page is made and it can be printed to PDF from any browser.

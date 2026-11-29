@@ -4,13 +4,13 @@
 # The directives that a page can use on a line of its own:
 #     {{file:path}}            the text of a file as a code block (the path is relative to the root of the project)
 #     {{source:path}}          the same inside a folded block
-#     {{output:path args}}     the output of a Ring program, kept in the cache folder (ring ringdoc.ring build --refresh runs the program again)
+#     {{output:path args}}     the output of a Ring program, kept in the cache folder (ring ringdoclib.ring build --refresh runs the program again)
 #     {{functions:path}}       a table of the functions and the methods of a Ring file with the comment above each one
 
 aDocProject = []          # the project (see dpLoadProject)
 aDocPages = []            # [name, title, group] of each page, in the order of the sidebar
 aDpSettings = []          # [project folder, output folder, root folder, source folder, refresh, template, package folder]
-cRingDocHome = ""        # the folder of the package (set by ringdoc.ring)
+cRingDocHome = ""        # the folder of the package (set by ringdoclib.ring)
 aInternalFunctions = []   # the functions that {{functions:}} leaves out
 
 # ---------------------------------------------------------------- the settings of a run
@@ -512,7 +512,7 @@ func dpLoadProject cFile
 	aDocPages = dpGet(:pages,[])
 	aInternalFunctions = dpGet(:hide,[])
 
-# The folder of the files of the package: its templates and assets (cRingDocHome is set by ringdoc.ring, which loads this file)
+# The folder of the files of the package: its templates and assets (cRingDocHome is set by ringdoclib.ring, which loads this file)
 func dpPackageFolder
 
 	return cRingDocHome

@@ -18,7 +18,7 @@
 #     :args     [ [ "name", "--draw" ] ]: arguments of a program when it is photographed
 #     :delays   [ [ "name", 3500 ] ]: milliseconds to wait for the window (:delay, 3000 by default, for the others)
 #
-# The screenshots are made by `ring cli.ring shoot` (Windows).
+# The screenshots are made by `ring ringdoc.ring shoot` (Windows).
 
 # the value of a key in a list of pairs
 func gKey aList,cKey,xDefault

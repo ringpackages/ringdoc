@@ -1,22 +1,159 @@
-# ringdoc: a tool that makes the HTML (and the PDF) documentation of a Ring package from Markdown pages. Plain Ring: no other package is needed.
+# The command line of ringdoc.
 #
-#     load "ringdoc.ring"
-#     dpBuild("path/to/docproject.ring",False)
-#
-# or from the command line (see cli.ring):
-#
-#     ring cli.ring build path/to/docproject.ring
+#     ring ringdoc.ring build [docproject.ring] [--refresh]       make the HTML of a project (the project file is docproject.ring in the current folder)
+#     ring ringdoc.ring pdf [docproject.ring] [--html-only]       one PDF of all the pages (headless Chrome or Edge); the site is built first when needed
+#     ring ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]   screenshots of the programs of the galleries (Windows, ring-cffi)
+#     ring ringdoc.ring new <folder> [name]                       make the files of a new project in a folder
+#     ring ringdoc.ring help
 
-cRingDocFile = filename()
-cRingDocFolder = left(cRingDocFile,len(cRingDocFile) - len("ringdoc.ring"))
+# the arguments of the program (AppArguments works with ring ringdoc.ring and with an executable made by Ring2EXE)
+load "stdlibcore.ring"
+aCliArgs = AppArguments()
 
-eval('load "' + cRingDocFolder + 'lib/util.ring"')
-eval('load "' + cRingDocFolder + 'lib/markdown.ring"')
-eval('load "' + cRingDocFolder + 'lib/site.ring"')
-eval('load "' + cRingDocFolder + 'lib/reference.ring"')
-eval('load "' + cRingDocFolder + 'lib/gallery.ring"')
-eval('load "' + cRingDocFolder + 'lib/pdf.ring"')
-cRingDocHome = substr(cRingDocFolder,"\","/")
-if right(cRingDocHome,1) = "/"
-	cRingDocHome = left(cRingDocHome,len(cRingDocHome) - 1)
+# the library is loaded from the folder of this file, so the command works from any folder
+cCliFile = filename()
+eval('load "' + left(cCliFile,len(cCliFile) - len("ringdoc.ring")) + 'ringdoclib.ring"')
+
+# the screenshots need the Windows API through ring-cffi: lib/shoot.ring is loaded (at the top level, for its globals) only for this command
+if isWindows() and len(aCliArgs) >= 1 and aCliArgs[1] = "shoot"
+	eval('load "' + left(cCliFile,len(cCliFile) - len("ringdoc.ring")) + 'lib/shoot.ring"')
 ok
+
+func main
+
+	cCommand = "help"
+	if len(aCliArgs) >= 1
+		cCommand = aCliArgs[1]
+	ok
+	switch cCommand
+	on "build"
+		build()
+	on "pdf"
+		makePdf()
+	on "shoot"
+		shoot()
+	on "new"
+		newProject()
+	other
+		help()
+	off
+
+func help
+
+	? "ringdoc: the documentation of a Ring package from Markdown pages"
+	? ""
+	? "    ring ringdoc.ring build [docproject.ring] [--refresh]"
+	? "    ring ringdoc.ring pdf [docproject.ring] [--html-only]"
+	? "    ring ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]"
+	? "    ring ringdoc.ring new <folder> [name]"
+
+func build
+
+	cProject = "docproject.ring"
+	lRefresh = False
+	for nArg = 2 to len(aCliArgs)
+		if aCliArgs[nArg] = "--refresh"
+			lRefresh = True
+		else
+			cProject = aCliArgs[nArg]
+		ok
+	next
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	aResult = dpBuild(cFull,lRefresh)
+	? "built " + aResult[1] + " pages, " + aResult[2] + " search entries"
+
+func makePdf
+
+	cProject = "docproject.ring"
+	lHtmlOnly = False
+	for nArg = 2 to len(aCliArgs)
+		if aCliArgs[nArg] = "--html-only"
+			lHtmlOnly = True
+		else
+			cProject = aCliArgs[nArg]
+		ok
+	next
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	cResult = dpPdf(cFull,lHtmlOnly)
+	if cResult = ""
+		? "No PDF: Chrome or Edge was not found (or did not write the file); the page pdf/*-documentation.html can be printed to PDF"
+	else
+		? "-> " + cResult
+	ok
+
+# The screenshots of the galleries: the windows of the sample programs (Windows only, needs ring-cffi)
+func shoot
+
+	if not isWindows()
+		? "shoot works on Windows only"
+		return
+	ok
+	cProject = "docproject.ring"
+	aNames = []
+	lMissing = False
+	for nArg = 2 to len(aCliArgs)
+		cArg = aCliArgs[nArg]
+		if cArg = "--missing"
+			lMissing = True
+		but hasSuffix(cArg,".ring")
+			cProject = cArg
+		else
+			aNames + cArg
+		ok
+	next
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	aResults = dpShoot(cFull,aNames,lMissing)
+	for cLine in aResults
+		? cLine
+	next
+
+# The files of a new project: the project file and two pages
+func newProject
+
+	if len(aCliArgs) < 2
+		help()
+		return
+	ok
+	cFolder = aCliArgs[2]
+	cName = "My package"
+	if len(aCliArgs) >= 3
+		cName = aCliArgs[3]
+	ok
+	if not direxists(cFolder)
+		makeFolder(cFolder)
+	ok
+	if not direxists(cFolder + "/src")
+		makeFolder(cFolder + "/src")
+	ok
+	if fexists(cFolder + "/docproject.ring")
+		? "the folder has a project already"
+		return
+	ok
+	writeText(cFolder + "/docproject.ring",'# The documentation of ' + cName + ': made with ringdoc (ring ringdoc.ring build)' + nl + nl +
+		'aDocProject = [' + nl +
+		'	:name = "' + cName + '",' + nl +
+		'	:tagline = "documentation",' + nl +
+		'	:logo = "' + upper(left(cName,1)) + '",' + nl +
+		'	:description = "The documentation of ' + cName + '",' + nl +
+		'	:footer = "' + cName + ' - documentation made with ringdoc.",' + nl +
+		'	:source = "src",' + nl +
+		'	:output = "docs",' + nl +
+		'	:pages = [' + nl +
+		'		["index","Overview","Start"],' + nl +
+		'		["guide","Guide","Start"]' + nl +
+		'	]' + nl +
+		']' + nl)
+	writeText(cFolder + "/src/index.md","---" + nl + "title: Overview" + nl + "lead: What " + cName + " is and what it is for." + nl + "---" + nl + nl +
+		"## Introduction" + nl + nl + "Write the first page here. A page is a Markdown file with a short header." + nl)
+	writeText(cFolder + "/src/guide.md","---" + nl + "title: Guide" + nl + "lead: How to use " + cName + "." + nl + "---" + nl + nl +
+		"## A first program" + nl + nl + "```ring" + nl + '? "Hello"' + nl + "```" + nl)
+	? "a new project in " + cFolder + ": ring ringdoc.ring build " + cFolder + "/docproject.ring"

@@ -1,7 +1,7 @@
 # The documentation of ringdoc, made with ringdoc:
 #
-#     ring ../cli.ring build        (in this folder)
-#     ring ../cli.ring pdf
+#     ring ../ringdoc.ring build        (in this folder)
+#     ring ../ringdoc.ring pdf
 
 aDocProject = [
 	:name = "ringdoc",

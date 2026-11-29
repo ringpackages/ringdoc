@@ -9,14 +9,14 @@ ringdoc is the tool that was used for the documentation of RingDotNet, made gene
 Create a project:
 
 ```
-ring cli.ring new mydocs "My Package"
+ring ringdoc.ring new mydocs "My Package"
 ```
 
 Build the site (run it in the folder of `docproject.ring`, or pass the file):
 
 ```
-ring cli.ring build
-ring cli.ring build path/to/docproject.ring --refresh
+ring ringdoc.ring build
+ring ringdoc.ring build path/to/docproject.ring --refresh
 ```
 
 `--refresh` runs the programs again; without it the outputs kept in the cache folder `.ringdoc-cache` are used.
@@ -44,7 +44,7 @@ Optional keys: `:root` (the folder the paths of the directives are relative to),
 ## PDF
 
 ```
-ring cli.ring pdf [docproject.ring] [--html-only]
+ring ringdoc.ring pdf [docproject.ring] [--html-only]
 ```
 
 One PDF of all the pages (cover, contents, bookmarks, links between pages inside the PDF, source blocks open) in `<output>/pdf/<name>-documentation.pdf`. It is printed by headless Chrome or Edge; without one, the HTML page `...-documentation.html` is made and can be printed to PDF. The cover is plain (name, tagline, description); a `cover.svg` in the project (with `@NAME@` and `@TAGLINE@`), a `pdfdoc.template` or an `assets/pdf.css` replace or extend the defaults.
@@ -67,11 +67,11 @@ A comment is the `#` or `//` lines just above a function, class or attribute (a 
 
 ## Galleries and screenshots
 
-`{{gallery:name}}` shows a card for each program of a folder. `ring cli.ring shoot [gallery ...] [--missing]` makes the screenshots of their windows (Windows, ring-cffi). See the documentation page "Galleries and screenshots". The 190 cards of the RingDotNet galleries made with ringdoc are identical to the ones made by its own tools.
+`{{gallery:name}}` shows a card for each program of a folder. `ring ringdoc.ring shoot [gallery ...] [--missing]` makes the screenshots of their windows (Windows, ring-cffi). See the documentation page "Galleries and screenshots". The 190 cards of the RingDotNet galleries made with ringdoc are identical to the ones made by its own tools.
 
 ## Documentation
 
-The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/docproject.ring`; the built site is `docs/site/index.html` and the PDF `docs/site/pdf/ringdoc-documentation.pdf`. To rebuild: `cd docs; ring ../cli.ring build; ring ../cli.ring pdf`.
+The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/docproject.ring`; the built site is `docs/site/index.html` and the PDF `docs/site/pdf/ringdoc-documentation.pdf`. To rebuild: `cd docs; ring ../ringdoc.ring build; ring ../ringdoc.ring pdf`.
 
 ## Example and tests
 

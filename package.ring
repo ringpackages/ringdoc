@@ -21,8 +21,8 @@ aPackageInfo = [
 		]
 	],
 	:files = 	[
-		"cli.ring",
 		"ringdoc.ring",
+		"ringdoclib.ring",
 		"README.md",
 		"lib/util.ring",
 		"lib/markdown.ring",
@@ -61,5 +61,5 @@ aPackageInfo = [
 	:ringfolderfiles = 	[
 
 	],
-	:run = "ring cli.ring help"
+	:run = "ring ringdoc.ring help"
 ]

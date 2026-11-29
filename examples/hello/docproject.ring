@@ -1,6 +1,6 @@
 # The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.
 #
-#     ring ../../cli.ring build
+#     ring ../../ringdoc.ring build
 
 aDocProject = [
 	:name = "Hello",

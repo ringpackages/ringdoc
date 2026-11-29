@@ -42,20 +42,20 @@
 <h1>Getting started</h1><p class="lead">Make a documentation project, build it, and open the site.</p>
 <h2 id="make-a-project">Make a project<a class="anchor" href="#make-a-project">#</a></h2>
 <p>In the folder of your package:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring new docs "My Package"</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring new docs "My Package"</code></pre></div>
 <p>This makes <code>docs/docproject.ring</code> and two pages, <code>docs/src/index.md</code> and <code>docs/src/guide.md</code>.</p>
 <h2 id="build">Build<a class="anchor" href="#build">#</a></h2>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd docs
-ring path/to/ringdoc/cli.ring build</code></pre></div>
+ring path/to/ringdoc/ringdoc.ring build</code></pre></div>
 <p>The site is in <code>docs/docs/</code> by default (the <code>:output</code> key); open <code>index.html</code>. The first build runs the Ring programs shown by <code>{{output:}}</code>; later builds use the saved outputs. Use <code>--refresh</code> to run them again.</p>
 <h2 id="the-commands">The commands<a class="anchor" href="#the-commands">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>build [docproject.ring] [--refresh]</code></td><td>makes the HTML site and the search index</td></tr><tr><td><code>pdf [docproject.ring] [--html-only]</code></td><td>makes one PDF (the site is built first when needed)</td></tr><tr><td><code>new &lt;folder&gt; [name]</code></td><td>makes the files of a new project</td></tr><tr><td><code>help</code></td><td>lists the commands</td></tr></tbody></table></div>
-<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of <code>cli.ring</code>.</p>
+<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of <code>ringdoc.ring</code>.</p>
 <h2 id="a-complete-small-example">A complete small example<a class="anchor" href="#a-complete-small-example">#</a></h2>
 <p><code>examples/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
 <span class="c">#</span>
-<span class="c">#     ring ../../cli.ring build</span>
+<span class="c">#     ring ../../ringdoc.ring build</span>
 
 aDocProject = [
 	:name = <span class="s">"Hello"</span>,

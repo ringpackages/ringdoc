@@ -8,7 +8,7 @@ lead: Make a documentation project, build it, and open the site.
 In the folder of your package:
 
 ```
-ring path/to/ringdoc/cli.ring new docs "My Package"
+ring path/to/ringdoc/ringdoc.ring new docs "My Package"
 ```
 
 This makes `docs/docproject.ring` and two pages, `docs/src/index.md` and `docs/src/guide.md`.
@@ -17,7 +17,7 @@ This makes `docs/docproject.ring` and two pages, `docs/src/index.md` and `docs/s
 
 ```
 cd docs
-ring path/to/ringdoc/cli.ring build
+ring path/to/ringdoc/ringdoc.ring build
 ```
 
 The site is in `docs/docs/` by default (the `:output` key); open `index.html`. The first build runs the Ring programs shown by `{{output:}}`; later builds use the saved outputs. Use `--refresh` to run them again.
@@ -31,7 +31,7 @@ The site is in `docs/docs/` by default (the `:output` key); open `index.html`. T
 | `new <folder> [name]` | makes the files of a new project |
 | `help` | lists the commands |
 
-The project file is the `docproject.ring` of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of `cli.ring`.
+The project file is the `docproject.ring` of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of `ringdoc.ring`.
 
 ## A complete small example
 

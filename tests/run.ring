@@ -11,7 +11,7 @@ nCount = 0
 cExample = cHome + "examples/hello/"
 cDocs = cExample + "docs/"
 cDir = currentdir()
-cCli = cHome + "cli.ring"
+cCli = cHome + "ringdoc.ring"
 if left(cHome, 2) = "./" or not (substr(cHome, ":") > 0 or left(cHome, 1) = "/")
 	cCli = cDir + "/" + cCli
 	cExample = cDir + "/" + cExample
