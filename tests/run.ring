@@ -1,0 +1,55 @@
+# Tests of ringdoc: builds the example project and checks the pages
+#
+#     ring tests/run.ring
+
+cTestFile = filename()
+cHome = left(cTestFile, len(cTestFile) - len("tests/run.ring"))
+if cHome = "" cHome = "./" ok
+nFailed = 0
+nCount = 0
+
+cExample = cHome + "examples/hello/"
+cDocs = cExample + "docs/"
+cDir = currentdir()
+cCli = cHome + "cli.ring"
+if left(cHome, 2) = "./" or not (substr(cHome, ":") > 0 or left(cHome, 1) = "/")
+	cCli = cDir + "/" + cCli
+	cExample = cDir + "/" + cExample
+	cDocs = cExample + "docs/"
+ok
+chdir(cExample)
+system("ring " + '"' + cCli + '"' + " build --refresh")
+chdir(cDir)
+
+cIndex = readText(cDocs + "index.html")
+cGuide = readText(cDocs + "guide.html")
+cRef = readText(cDocs + "reference.html")
+cSearch = readText(cDocs + "assets/search-index.js")
+
+check(len(cIndex) > 0, "index.html is made")
+check(substr(cIndex, "Hello") > 0, "the project name is in the page")
+check(substr(cIndex, "guide.html") > 0, "the sidebar links to the guide")
+check(substr(cGuide, "Hello, Ring!") > 0, "the output of demo.ring is in the guide")
+check(substr(cGuide, "Bonjour, Ring!") > 0, "the output of the class is in the guide")
+check(substr(cRef, "greet") > 0, "the reference lists greet")
+check(substr(cRef, "The greeter greets in a language") > 0, "the reference has the comment of a method")
+check(substr(cSearch, "greeting") > 0, "the search index has the words of the pages")
+check(fexists(cDocs + "assets/style.css"), "style.css is copied")
+check(fexists(cDocs + "assets/site.js"), "site.js is copied")
+
+? ""
+? "" + (nCount - nFailed) + " of " + nCount + " passed"
+if nFailed > 0 bye(1) ok
+
+func check lCondition, cName
+	nCount++
+	if lCondition
+		? "ok   " + cName
+	else
+		? "FAIL " + cName
+		nFailed++
+	ok
+
+func readText cFile
+	if not fexists(cFile) return "" ok
+	return read(cFile)

@@ -1,0 +1,19 @@
+# ringdoc: a tool that makes the HTML (and the PDF) documentation of a Ring package from Markdown pages. Plain Ring: no other package is needed.
+#
+#     load "ringdoc.ring"
+#     dpBuild("path/to/docproject.ring",False)
+#
+# or from the command line (see cli.ring):
+#
+#     ring cli.ring build path/to/docproject.ring
+
+cRingDocFile = filename()
+cRingDocFolder = left(cRingDocFile,len(cRingDocFile) - len("ringdoc.ring"))
+
+eval('load "' + cRingDocFolder + 'lib/util.ring"')
+eval('load "' + cRingDocFolder + 'lib/markdown.ring"')
+eval('load "' + cRingDocFolder + 'lib/site.ring"')
+cRingDocHome = substr(cRingDocFolder,"\","/")
+if right(cRingDocHome,1) = "/"
+	cRingDocHome = left(cRingDocHome,len(cRingDocHome) - 1)
+ok

@@ -1,0 +1,63 @@
+# ringdoc
+
+A documentation generator for Ring packages, written in Ring. It makes a static HTML site (sidebar, search, syntax highlighting, previous/next links) from Markdown pages, and it can show the source and the real output of the Ring programs of a package.
+
+ringdoc is the tool that was used for the documentation of RingDotNet, made general: the project (pages, name, folders) is described in one file, `docproject.ring`.
+
+## Use
+
+Create a project:
+
+```
+ring cli.ring new mydocs "My Package"
+```
+
+Build the site (run it in the folder of `docproject.ring`, or pass the file):
+
+```
+ring cli.ring build
+ring cli.ring build path/to/docproject.ring --refresh
+```
+
+`--refresh` runs the programs again; without it the outputs kept in the cache folder `.ringdoc-cache` are used.
+
+## The project file
+
+```ring
+aDocProject = [
+	:name = "Hello",
+	:tagline = "an example",
+	:logo = "H",
+	:description = "What the package does",
+	:footer = "Hello - made with ringdoc.",
+	:source = "src",        # the Markdown pages
+	:output = "docs",       # the site
+	:pages = [
+		["index","Overview","Start"],    # [file, title, group]; groups make the sidebar
+		["guide","Guide","Start"]
+	]
+]
+```
+
+Optional keys: `:root` (the folder the paths of the directives are relative to), `:template` (your own `page.template`), `:bin` (a folder added to PATH when programs run), `:hide`. A folder `assets/` in the project overrides `style.css` and `site.js`.
+
+## Markdown
+
+Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlighting for Ring, C# and markup, and these directives:
+
+| Directive | Shows |
+|---|---|
+| `{{file:path}}` | the file as it is |
+| `{{source:path}}` | the file in a folded block |
+| `{{output:path}}` | the output of running a Ring program (cached) |
+| `{{functions:path}}` | a table of the functions and methods of a Ring file with their comments |
+
+## Example and tests
+
+`examples/hello` is a small project. `ring tests/run.ring` (from this folder) builds it and checks the pages.
+
+Building the 193 pages of the RingDotNet documentation with ringdoc gives article bodies identical to the pages RingDotNet made with its own tools.
+
+## Not yet
+
+PDF output, the gallery of screenshots and the API index of a big package are still in RingDotNet's own tools (`docs/tools`); they are to move here.

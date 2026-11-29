@@ -1,0 +1,45 @@
+aPackageInfo = [
+	:name = "ringdoc",
+	:description = "Documentation generator for Ring packages: HTML site from Markdown, with the source and real output of Ring programs",
+	:folder = "ringdoc",
+	:developer = "Mahmoud Samir Fayed",
+	:email = "msfclipper@gmail.com",
+	:license = "MIT License",
+	:version = "0.1.0",
+	:ringversion = "1.28",
+	:versions = 	[
+		[
+			:version = "0.1.0",
+			:branch = "master"
+		]
+	],
+	:libs = 	[
+		[
+			:name = "",
+			:version = "",
+			:providerusername = ""
+		]
+	],
+	:files = 	[
+		"cli.ring",
+		"ringdoc.ring",
+		"README.md",
+		"lib/util.ring",
+		"lib/markdown.ring",
+		"lib/site.ring",
+		"templates/page.template",
+		"assets/style.css",
+		"assets/site.js",
+		"examples/hello/docproject.ring",
+		"examples/hello/hello.ring",
+		"examples/hello/demo.ring",
+		"examples/hello/src/index.md",
+		"examples/hello/src/guide.md",
+		"examples/hello/src/reference.md",
+		"tests/run.ring"
+	],
+	:ringfolderfiles = 	[
+
+	],
+	:run = "ring cli.ring help"
+]
