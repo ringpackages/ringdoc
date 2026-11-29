@@ -23,7 +23,9 @@ aPackageInfo = [
 	:files = 	[
 		"README.md",
 		"docs/docproject.ring",
+		"docs/src/checking.md",
 		"docs/src/directives.md",
+		"docs/src/extending.md",
 		"docs/src/galleries.md",
 		"docs/src/getting-started.md",
 		"docs/src/index.md",
@@ -69,6 +71,7 @@ aPackageInfo = [
 		"tools/ringdoc/assets/pdf.css",
 		"tools/ringdoc/assets/site.js",
 		"tools/ringdoc/assets/style.css",
+		"tools/ringdoc/lib/check.ring",
 		"tools/ringdoc/lib/gallery.ring",
 		"tools/ringdoc/lib/markdown.ring",
 		"tools/ringdoc/lib/pdf.ring",

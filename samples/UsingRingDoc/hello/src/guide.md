@@ -18,3 +18,7 @@ Its output is made by running the program once; ringdoc keeps the output in a ca
 ## The source
 
 {{source:hello.ring}}
+
+## A directive of the project
+
+{{greeting:Ring}}

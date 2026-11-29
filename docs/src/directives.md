@@ -27,6 +27,10 @@ The paths of the directives are relative to `:root` of the project. `{{file:}}` 
 
 `{{functions:file.ring}}` is a table of the functions and methods of a Ring file and the comment above each.
 
+## Package facts
+
+`{{package:package.ring}}` is a table made from the `package.ring` of a RingPM package: name, description, version, developer, license, Ring version, the packages it needs and the install command. `{{package:package.ring files}}` adds the list of the files.
+
 ## Reference
 
 `{{reference:a.ring b.ring}}` is the full reference of the files: a table of the functions, then a section for each class with its attributes and methods. `{{index:a.ring b.ring}}` is an alphabetical list of the names linked to them on the same page.
@@ -38,3 +42,7 @@ A comment is the `#` or `//` lines just above a function, class or attribute; a 
 ```
 
 {{reference:samples/UsingRingDoc/hello/hello.ring}}
+
+## Your own directives
+
+A project can define more of them: see [Extending ringdoc](extending.html).

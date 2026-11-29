@@ -20,6 +20,12 @@ ringdoc is written in plain Ring. It is the documentation tool of RingDotNet, ma
 - the reference comes from the comments of the source, so it does not get old;
 - nothing but Ring is needed (and Chrome or Edge for the PDF).
 
+## The package
+
+This table is made by `{{package:package.ring}}` from the `package.ring` of ringdoc:
+
+{{package:package.ring}}
+
 ## Where to go next
 
 - [Getting started](getting-started.html): make a first site in two commands.

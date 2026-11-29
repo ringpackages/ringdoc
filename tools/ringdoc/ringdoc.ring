@@ -2,6 +2,7 @@
 #
 #     ring ringdoc.ring build [docproject.ring] [--refresh]       make the HTML of a project (the project file is docproject.ring in the current folder)
 #     ring ringdoc.ring pdf [docproject.ring] [--html-only]       one PDF of all the pages (headless Chrome or Edge); the site is built first when needed
+#     ringdoc check [docproject.ring]                               the links, anchors, images and directives of the built site
 #     ring ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]   screenshots of the programs of the galleries (Windows, ring-cffi)
 #     ring ringdoc.ring new <folder> [name]                       make the files of a new project in a folder
 #     ring ringdoc.ring help
@@ -35,6 +36,8 @@ func main
 		build()
 	on "pdf"
 		makePdf()
+	on "check"
+		checkSite()
 	on "shoot"
 		shoot()
 	on "new"
@@ -49,6 +52,7 @@ func help
 	? ""
 	? "    ring ringdoc.ring build [docproject.ring] [--refresh]"
 	? "    ring ringdoc.ring pdf [docproject.ring] [--html-only]"
+	? "    ring ringdoc.ring check [docproject.ring]"
 	? "    ring ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]"
 	? "    ring ringdoc.ring new <folder> [name]"
 
@@ -69,6 +73,30 @@ func build
 	ok
 	aResult = dpBuild(cFull,lRefresh)
 	? "built " + aResult[1] + " pages, " + aResult[2] + " search entries"
+	for cWarning in aDpWarnings
+		? "warning: " + cWarning
+	next
+
+# The check of the built site: prints the problems and the number of them (Ring cannot set the exit code of a program)
+func checkSite
+
+	cProject = "docproject.ring"
+	if len(aCliArgs) >= 2
+		cProject = aCliArgs[2]
+	ok
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	aResult = dpCheck(cFull)
+	for cProblem in aResult[1]
+		? cProblem
+	next
+	if len(aResult[1]) = 0
+		? "ok: " + aResult[2] + " links and files checked, no problem"
+	else
+		? "FAILED: " + len(aResult[1]) + " problem(s) in " + aResult[2] + " links and files"
+	ok
 
 func makePdf
 

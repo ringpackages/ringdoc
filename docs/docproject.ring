@@ -12,7 +12,7 @@ aDocProject = [
 	:source = "src",
 	:output = "site",
 	:root = "..",
-	:hide = [ "main", "help", "build", "makePdf", "newProject", "shoot" ],
+	:hide = [ "main", "help", "build", "makePdf", "newProject", "shoot", "checkSite" ],
 	:pages = [
 		["index","Overview","Start"],
 		["getting-started","Getting started","Start"],
@@ -21,6 +21,8 @@ aDocProject = [
 		["directives","Directives","Guide"],
 		["galleries","Galleries and screenshots","Guide"],
 		["pdf","The PDF","Guide"],
+		["checking","Checking the documentation","Guide"],
+		["extending","Extending ringdoc","Guide"],
 		["theming","Templates and styles","Guide"],
 		["reference","Reference","Reference"],
 		["tests","Tests and fidelity","Reference"]

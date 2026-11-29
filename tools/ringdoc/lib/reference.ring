@@ -1,6 +1,8 @@
 # The reference of the source of a Ring package: the functions, classes, attributes and methods with the comments above them.
 #
 #     {{reference:file.ring other.ring}}      the full reference of the files (a table of functions, a section for each class)
+#     {{package:package.ring}}                the facts of a RingPM package: name, version, developer, license, Ring version, dependencies, install command
+#     {{package:package.ring files}}          the same and the list of the files of the package
 #     {{index:file.ring other.ring}}          an alphabetical list of the names, linked to the entries of {{reference:}} on the same page
 #
 # A comment is the lines that start with # or // just above a function, a class or an attribute (a blank line ends it).
@@ -239,3 +241,54 @@ func indexHtml cPaths
 		aLinks + ('<a href="#' + refId(cKind,cName,"") + '"><code>' + esc(cName) + "</code></a>")
 	next
 	return '<p class="refindex">' + joinList(aLinks," &middot; ") + "</p>"
+
+# {{package:path}} or {{package:path files}}: a table made from the package.ring of a RingPM package (aPackageInfo)
+func packageHtml cArgs
+
+	aWords = words(cArgs)
+	if len(aWords) = 0
+		return "<!-- package: the path of package.ring is missing -->"
+	ok
+	cPath = rootFolder() + "/" + aWords[1]
+	if not fexists(cPath)
+		return "<!-- package: " + esc(aWords[1]) + " was not found -->"
+	ok
+	aPackageInfo = []
+	eval('load "' + cPath + '"')
+	cOut = '<div class="tablewrap"><table><thead><tr><th>Package</th><th></th></tr></thead><tbody>'
+	aRows = [["Name",:name],["Description",:description],["Version",:version],["Developer",:developer],["License",:license],["Ring version",:ringversion]]
+	for aRow in aRows
+		cValue = gKey(aPackageInfo,aRow[2],"")
+		if cValue != ""
+			cOut += "<tr><td>" + aRow[1] + "</td><td>" + inlineMd(cValue) + "</td></tr>"
+		ok
+	next
+	aLibs = gKey(aPackageInfo,:libs,[])
+	cLibs = ""
+	for aLib in aLibs
+		if gKey(aLib,:name,"") != ""
+			cLibs += "<code>" + esc(gKey(aLib,:name,"")) + "</code> "
+		ok
+	next
+	if cLibs != ""
+		cOut += "<tr><td>Needs</td><td>" + cLibs + "</td></tr>"
+	ok
+	cOut += "<tr><td>Install</td><td><code>ringpm install " + esc(gKey(aPackageInfo,:name,"")) + " from ringpackages</code></td></tr>"
+	cOut += "</tbody></table></div>"
+	if len(aWords) >= 2 and aWords[2] = "files"
+		aFiles = gKey(aPackageInfo,:files,[])
+		cList = ""
+		for cFile in aFiles
+			cList += "<li><code>" + esc(cFile) + "</code></li>"
+		next
+		aRingFiles = gKey(aPackageInfo,:ringfolderfiles,[])
+		cRingList = ""
+		for cFile in aRingFiles
+			cRingList += "<li><code>" + esc(cFile) + "</code></li>"
+		next
+		cOut += "<h3>Files of the package</h3><ul>" + cList + "</ul>"
+		if cRingList != ""
+			cOut += "<h3>Copied into the Ring folder</h3><ul>" + cRingList + "</ul>"
+		ok
+	ok
+	return cOut

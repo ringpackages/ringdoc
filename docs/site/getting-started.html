@@ -32,6 +32,8 @@
 <a href="directives.html">Directives</a>
 <a href="galleries.html">Galleries and screenshots</a>
 <a href="pdf.html">The PDF</a>
+<a href="checking.html">Checking the documentation</a>
+<a href="extending.html">Extending ringdoc</a>
 <a href="theming.html">Templates and styles</a>
 <h4>Reference</h4>
 <a href="reference.html">Reference</a>
@@ -68,6 +70,8 @@ aDocProject = [
 	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
 	:source = <span class="s">"src"</span>,
 	:output = <span class="s">"docs"</span>,
+	:directives = [ [<span class="s">"greeting"</span>,<span class="s">"greetingHtml"</span>] ],
+	:prebuild = <span class="s">"makeGenerated"</span>,
 	:galleries = [
 		[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
 	],
@@ -75,9 +79,20 @@ aDocProject = [
 		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"samples"</span>,<span class="s">"Samples"</span>,<span class="s">"Start"</span>],
-		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>],
+		[<span class="s">"generated"</span>,<span class="s">"A generated page"</span>,<span class="s">"Extras"</span>,<span class="s">"hidden"</span>]
 	]
-]</code></pre></div>
+]
+
+<span class="c"># {{greeting:Ring}} in a page: the HTML that this function returns</span>
+<span class="k">func</span> <span class="f">greetingHtml</span> cText
+
+	<span class="k">return</span> <span class="s">'&lt;p class="greeting"&gt;Hello, '</span> + cText + <span class="s">'!&lt;/p&gt;'</span>
+
+<span class="c"># called before the pages are made: writes a page as HTML (a page of the project that is not in the sidebar)</span>
+<span class="k">func</span> <span class="f">makeGenerated</span>
+
+	writeText(hereFolder() + <span class="s">"/src/generated.html"</span>,<span class="s">"&lt;h2 id="</span> + <span class="s">'"generated"'</span> + <span class="s">"&gt;Made by the project&lt;/h2&gt;&lt;p&gt;This page was written by the function makeGenerated of docproject.ring.&lt;/p&gt;"</span>)</code></pre></div>
 <div class="callout note"><span class="t">Note</span><p>Pages are listed in <code>:pages</code> as <code>[file, title, group]</code>. The groups, in the order of first use, are the sections of the sidebar.</p></div>
 <div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="project-file.html"><small>Next</small>The project file</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>

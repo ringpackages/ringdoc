@@ -19,6 +19,7 @@ eval('load "' + cRingDocFolder + 'lib/site.ring"')
 eval('load "' + cRingDocFolder + 'lib/reference.ring"')
 eval('load "' + cRingDocFolder + 'lib/gallery.ring"')
 eval('load "' + cRingDocFolder + 'lib/pdf.ring"')
+eval('load "' + cRingDocFolder + 'lib/check.ring"')
 
 # is the running program the Ring interpreter (ring or ring.exe)?
 func ringdocUnderRing

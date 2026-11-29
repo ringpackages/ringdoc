@@ -6,11 +6,24 @@
 #     {{source:path}}          the same inside a folded block
 #     {{output:path args}}     the output of a Ring program, kept in the cache folder (ring ringdoclib.ring build --refresh runs the program again)
 #     {{functions:path}}       a table of the functions and the methods of a Ring file with the comment above each one
+#     {{name}} or {{name:text}}   a directive of the project (:directives in docproject.ring): a Ring function that returns the HTML
+#
+# Extension points of a project (all optional, see the documentation page "Extending ringdoc"):
+#     :load        [ "extra.ring" ]               Ring files of the project that are loaded first (they may define the functions below)
+#     :directives  [ ["stats","statsHtml"] ]      {{stats}} calls statsHtml(cText) and puts the HTML it returns in the page
+#     :prebuild    "prepareDocs"                  a function called before the pages are made (it may write pages and change aDocPages)
+#     a page that has no .md file but has a .html file in the source folder: the file is the body of the page
+#     a page with the flag "hidden" (["name","Title","Group","hidden"]): built and searched, not in the sidebar and the previous/next links
 
 aDocProject = []          # the project (see dpLoadProject)
 aDocPages = []            # [name, title, group] of each page, in the order of the sidebar
 aDpSettings = []          # [project folder, output folder, root folder, source folder, refresh, template, package folder]
+aDpExtraLoaded = []       # the files of :load that are loaded
 aInternalFunctions = []   # the functions that {{functions:}} leaves out
+cDpLoaded = ""            # the project file that is loaded now
+aDpWarnings = []          # the problems found while the pages were made (an error in the output of a program, an output that is not the expected one)
+cDpArg = ""               # the text of the directive that a function of the project gets
+cDpResult = ""            # the HTML that it returns
 
 # ---------------------------------------------------------------- the settings of a run
 
@@ -352,13 +365,30 @@ func dropPrefixes cText
 	return joinList(aOut,"")
 
 # ---------------------------------------------------------------- templates
+# is the page marked hidden (a fourth item with the word hidden)? It is not in the sidebar and the previous/next links
+func pageIsHidden aPage
+
+	return len(aPage) >= 4 and substr(aPage[4],"hidden") > 0
+
+# the pages that the navigation shows
+func navPages
+
+	aNav = []
+	for aPage in aDocPages
+		if not pageIsHidden(aPage)
+			aNav + aPage
+		ok
+	next
+	return aNav
+
 func sidebarHtml cCurrent,cRoot
 
 	aOut = []
 	cSection = ""
-	nPages = len(aDocPages)
+	aNavPages = navPages()
+	nPages = len(aNavPages)
 	for nPage = 1 to nPages
-		aPage = aDocPages[nPage]
+		aPage = aNavPages[nPage]
 		if aPage[3] != cSection
 			aOut + ("<h4>" + aPage[3] + "</h4>")
 			cSection = aPage[3]
@@ -373,10 +403,11 @@ func sidebarHtml cCurrent,cRoot
 
 func pageHtml cName,cTitle,cLead,cBody,cCurrent,cRoot,lToc,cHeading
 
-	nPages = len(aDocPages)
+	aNavPages = navPages()
+	nPages = len(aNavPages)
 	n = 0
 	for nPage = 1 to nPages
-		if aDocPages[nPage][1] = cName
+		if aNavPages[nPage][1] = cName
 			n = nPage
 			exit
 		ok
@@ -384,10 +415,10 @@ func pageHtml cName,cTitle,cLead,cBody,cCurrent,cRoot,lToc,cHeading
 	cPrev = "<span></span>"
 	cNext = "<span></span>"
 	if n > 1
-		cPrev = '<a href="' + aDocPages[n - 1][1] + '.html"><small>Previous</small>' + aDocPages[n - 1][2] + "</a>"
+		cPrev = '<a href="' + aNavPages[n - 1][1] + '.html"><small>Previous</small>' + aNavPages[n - 1][2] + "</a>"
 	ok
 	if n >= 1 and n < nPages
-		cNext = '<a class="next" href="' + aDocPages[n + 1][1] + '.html"><small>Next</small>' + aDocPages[n + 1][2] + "</a>"
+		cNext = '<a class="next" href="' + aNavPages[n + 1][1] + '.html"><small>Next</small>' + aNavPages[n + 1][2] + "</a>"
 	ok
 	cHead = ""
 	if cName != "index"
@@ -438,6 +469,7 @@ func directiveHtml cCmd
 			aArgs + aParts[nPart]
 		next
 		cText = runRing(aParts[1],aArgs)
+		dpCheckOutput(aParts[1],cText)
 		if isSelfTestOutput(pyStrip(cText))
 			return ""
 		ok
@@ -449,13 +481,49 @@ func directiveHtml cCmd
 	if hasPrefix(cCmd,"gallery:")
 		return galleryHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok
+	if hasPrefix(cCmd,"package:")
+		return packageHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
+	ok
 	if hasPrefix(cCmd,"reference:")
 		return referenceHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok
 	if hasPrefix(cCmd,"index:")
 		return indexHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok
+	# a directive of the project: {{name}} or {{name:text}}
+	nColon = substr(cCmd,":")
+	cName = cCmd
+	cText = ""
+	if nColon > 0
+		cName = left(cCmd,nColon - 1)
+		cText = pyStrip(tail(cCmd,nColon + 1))
+	ok
+	cName = pyStrip(cName)
+	aDirectives = dpGet(:directives,[])
+	for aDirective in aDirectives
+		if aDirective[1] = cName
+			cDpArg = cText
+			cDpResult = ""
+			eval("cDpResult = " + aDirective[2] + "(cDpArg)")
+			return cDpResult
+		ok
+	next
 	return "<!-- unknown directive " + esc(cCmd) + " -->"
+
+# The output of the program cRel is checked: a Ring error in it is a warning, and so is a difference from the file <program>.expected next to the program
+# (the expected output is written as the output shows it: ring demo.ring > demo.ring.expected, with <project> instead of the folder)
+func dpCheckOutput cRel,cText
+
+	if substr(cText,"Error (") > 0 and substr(cText,") :") > 0
+		aDpWarnings + ("the program " + cRel + " printed an error: " + left(cText,120))
+	ok
+	cExpected = rootFolder() + "/" + cRel + ".expected"
+	if fexists(cExpected)
+		cWant = pyStrip(substr(readText(cExpected),char(13),""))
+		if pyStrip(cText) != cWant
+			aDpWarnings + ("the output of " + cRel + " is not the one in " + cRel + ".expected")
+		ok
+	ok
 
 # The output of a Ring program of the project: it is kept in the cache folder of the project (--refresh runs the program again)
 func runRing cRel,aArgs
@@ -504,12 +572,24 @@ func dpLoadProject cFile
 	if not fexists(cFile)
 		raise("ringdoc: the project file " + cFile + " was not found")
 	ok
-	eval('load "' + substr(cFile,"\","/") + '"')
+	if cDpLoaded != cFile
+		# a project file may define functions: it is loaded once
+		eval('load "' + substr(cFile,"\","/") + '"')
+		cDpLoaded = cFile
+	ok
 	if len(aDocProject) = 0
 		raise("ringdoc: the file " + cFile + " does not set aDocProject")
 	ok
 	aDocPages = dpGet(:pages,[])
 	aInternalFunctions = dpGet(:hide,[])
+	cHere = parentFolder(substr(cFile,"\","/"))
+	aExtra = dpGet(:load,[])
+	for cExtra in aExtra
+		if not find(aDpExtraLoaded,cExtra)
+			eval('load "' + cHere + "/" + cExtra + '"')
+			aDpExtraLoaded + cExtra
+		ok
+	next
 
 # The Ring interpreter that runs the programs of the project: :ringexe of the project, the running interpreter, or ring in the bin folder
 # next to ringdoc.exe (a ringdoc made with Ring2EXE is in ring/bin)
@@ -579,6 +659,11 @@ func dpBuild cProjectFile,lRefresh
 		makeFolder(cDocs)
 	ok
 	dpCopyAssets()
+	aDpWarnings = []
+	cPrebuild = dpGet(:prebuild,"")
+	if cPrebuild != ""
+		eval(cPrebuild + "()")
+	ok
 	aIndex = []
 	nCount = 0
 	nPages = len(aDocPages)
@@ -586,13 +671,21 @@ func dpBuild cProjectFile,lRefresh
 		cName = aDocPages[nPage][1]
 		cTitle = aDocPages[nPage][2]
 		cPath = cSrc + "/" + cName + ".md"
-		if not fexists(cPath)
+		cHtmlPath = cSrc + "/" + cName + ".html"
+		if not fexists(cPath) and not fexists(cHtmlPath)
 			? "missing " + cPath
 			loop
 		ok
-		aFront = parseFront(readText(cPath))
-		aMeta = aFront[1]
-		cBody = markdown(aFront[2])
+		if fexists(cPath)
+			aFront = parseFront(readText(cPath))
+			aMeta = aFront[1]
+			cBody = markdown(aFront[2])
+		else
+			# a page made of HTML (written by :prebuild of the project, for example): the file is the body
+			aFront = parseFront(readText(cHtmlPath))
+			aMeta = aFront[1]
+			cBody = aFront[2]
+		ok
 		cTitle = metaGet(aMeta,"title",cTitle)
 		cLead = metaGet(aMeta,"lead","")
 		writeText(cDocs + "/" + cName + ".html",pageHtml(cName,cTitle,cLead,cBody,cName,"",true,""))

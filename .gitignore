@@ -26,3 +26,4 @@ Desktop.ini
 .DS_Store
 .vscode/
 .idea/
+samples/UsingRingDoc/hello/src/generated.html

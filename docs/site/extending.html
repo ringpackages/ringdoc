@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extending ringdoc · ringdoc</title>
+<meta name="description" content="A project can add its own directives, pages that are not in the sidebar, and a step that runs before the pages are made.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="galleries.html">Galleries and screenshots</a>
+<a href="pdf.html">The PDF</a>
+<a href="checking.html">Checking the documentation</a>
+<a href="extending.html" class="cur">Extending ringdoc</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Extending ringdoc</h1><p class="lead">A project can add its own directives, pages that are not in the sidebar, and a step that runs before the pages are made.</p>
+<p>ringdoc has no knowledge of any one package. What a package needs beyond the standard features stays in the package: the project file <code>docproject.ring</code> names Ring functions, and ringdoc calls them.</p>
+<h2 id="your-own-directive">Your own directive<a class="anchor" href="#your-own-directive">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>aDocProject = [
+	...
+	:directives = [ [<span class="s">"stats"</span>,<span class="s">"statsHtml"</span>] ],
+	...
+]
+
+<span class="k">func</span> <span class="f">statsHtml</span> cText
+	<span class="k">return</span> <span class="s">"&lt;p&gt;"</span> + len(aFiles) + <span class="s">" files&lt;/p&gt;"</span></code></pre></div>
+<p>A line <code>{{stats}}</code> or <code>{{stats:some text}}</code> in a page is replaced by the HTML the function returns. The function gets the text after the colon (an empty string when there is none). The functions can be in <code>docproject.ring</code> itself, or in Ring files named by <code>:load</code> (relative to the project folder):</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:<span class="k">load</span> = [ <span class="s">"docfunctions.ring"</span> ],</code></pre></div>
+<h2 id="a-step-before-the-pages-are-made">A step before the pages are made<a class="anchor" href="#a-step-before-the-pages-are-made">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:prebuild = <span class="s">"makeApiPages"</span>,</code></pre></div>
+<p>The function is called once, after the assets are copied and before the pages are made. It can write files into the source folder and change the list of pages <code>aDocPages</code> (items are <code>[name, title, group]</code>). The folder helpers <code>hereFolder()</code> (the project), <code>rootFolder()</code> and <code>docsFolder()</code> (the site) are available.</p>
+<h2 id="a-page-made-of-html">A page made of HTML<a class="anchor" href="#a-page-made-of-html">#</a></h2>
+<p>A page of <code>:pages</code> whose source folder has <code>name.html</code> and no <code>name.md</code> is made from that file: the file is the body of the page, as HTML. This is the way for a function that generates pages, such as a class reference from the data of a library. The file may start with the same <code>---</code> block as a Markdown page (<code>title:</code>, <code>lead:</code>).</p>
+<h2 id="pages-outside-the-sidebar">Pages outside the sidebar<a class="anchor" href="#pages-outside-the-sidebar">#</a></h2>
+<p>A fourth item in a page makes it hidden:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[<span class="s">"api-system"</span>,<span class="s">"System"</span>,<span class="s">"API"</span>,<span class="s">"hidden"</span>]</code></pre></div>
+<p>A hidden page is built, searched and can be linked, but it is not in the sidebar and not in the previous/next links. The PDF leaves hidden pages out unless the project has <code>:pdfhidden = true</code>.</p>
+<h2 id="the-example">The example<a class="anchor" href="#the-example">#</a></h2>
+<p><code>samples/UsingRingDoc/hello/docproject.ring</code> has a directive (<code>{{greeting:Ring}}</code>), a <code>:prebuild</code> function that writes a hidden HTML page, and the functions themselves:</p>
+<details class="src"><summary>samples/UsingRingDoc/hello/docproject.ring</summary><div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingRingDoc/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
+<span class="c">#</span>
+<span class="c">#     ringdoc build</span>
+
+aDocProject = [
+	:name = <span class="s">"Hello"</span>,
+	:tagline = <span class="s">"an example"</span>,
+	:logo = <span class="s">"H"</span>,
+	:description = <span class="s">"A tiny Ring package that shows what ringdoc makes"</span>,
+	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
+	:source = <span class="s">"src"</span>,
+	:output = <span class="s">"docs"</span>,
+	:directives = [ [<span class="s">"greeting"</span>,<span class="s">"greetingHtml"</span>] ],
+	:prebuild = <span class="s">"makeGenerated"</span>,
+	:galleries = [
+		[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
+	],
+	:pages = [
+		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"samples"</span>,<span class="s">"Samples"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>],
+		[<span class="s">"generated"</span>,<span class="s">"A generated page"</span>,<span class="s">"Extras"</span>,<span class="s">"hidden"</span>]
+	]
+]
+
+<span class="c"># {{greeting:Ring}} in a page: the HTML that this function returns</span>
+<span class="k">func</span> <span class="f">greetingHtml</span> cText
+
+	<span class="k">return</span> <span class="s">'&lt;p class="greeting"&gt;Hello, '</span> + cText + <span class="s">'!&lt;/p&gt;'</span>
+
+<span class="c"># called before the pages are made: writes a page as HTML (a page of the project that is not in the sidebar)</span>
+<span class="k">func</span> <span class="f">makeGenerated</span>
+
+	writeText(hereFolder() + <span class="s">"/src/generated.html"</span>,<span class="s">"&lt;h2 id="</span> + <span class="s">'"generated"'</span> + <span class="s">"&gt;Made by the project&lt;/h2&gt;&lt;p&gt;This page was written by the function makeGenerated of docproject.ring.&lt;/p&gt;"</span>)</code></pre></div></details>
+<div class="pager"><a href="checking.html"><small>Previous</small>Checking the documentation</a><a class="next" href="theming.html"><small>Next</small>Templates and styles</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -40,11 +40,33 @@ check(substr(cRef, 'id="m-Greeter-say"') > 0, "{{reference:}} has the methods of
 check(substr(cRef, 'id="fn-greet"') > 0, "{{reference:}} has the functions")
 check(substr(cRef, 'href="#class-Greeter"') > 0, "{{index:}} links to the entries")
 check(substr(cRef, "<td><code>cLanguage</code></td>") > 0, "{{reference:}} lists the attributes of the class")
+cGuideExtra = readText(cDocs + "guide.html")
+check(substr(cGuideExtra, 'class="greeting">Hello, Ring!') > 0, "a directive of the project (:directives) is run")
+check(fexists(cDocs + "generated.html"), "a page written by :prebuild is built from its .html file")
+check(substr(cIndex, "generated.html") = 0, "a hidden page is not in the sidebar")
 cSamples = readText(cDocs + "samples.html")
 check(substr(cSamples, 'class="item"') > 0, "{{gallery:}} has a card for a sample")
 check(substr(cSamples, "Says hello to Ring") > 0, "the card has the comment of the program")
 check(substr(cSamples, "ring samples/01_hello.ring") > 0, "the card has the command")
 check(substr(cSamples, "no screenshot") > 0, "a sample without a screenshot says so")
+# ringdoc check: no problem in the example and in the documentation of ringdoc
+cCheck = checkOutput(cCli, cExample)
+check(left(cCheck, 3) = "ok:", "check finds no problem in the example")
+cCheck = checkOutput(cCli, cTestFolder + "../../../docs/")
+check(left(cCheck, 3) = "ok:", "check finds no problem in the documentation of ringdoc")
+
+# a project with a broken link, a program with an error and an output that is not the expected one: check finds three problems
+cBad = cTestFolder + "bad_project/"
+makeFolders(cBad + "src")
+write(cBad + "docproject.ring", 'aDocProject = [ :name = "Bad", :pages = [ ["index","Index","Start"] ] ]' + nl)
+write(cBad + "src/index.md", "Text and [a link](nowhere.html)." + nl + nl + "{{output:bad.ring}}" + nl + nl + "{{output:ok.ring}}" + nl)
+write(cBad + "bad.ring", "? nofunction()" + nl)
+write(cBad + "ok.ring", '? "one"' + nl)
+write(cBad + "ok.ring.expected", "two")
+cCheck = checkOutput(cCli, cBad)
+check(substr(cCheck, "FAILED: 3 problem") > 0, "check finds a broken link, an error in an output and an unexpected output")
+removeFolder(cBad)
+
 cPdf = cDocs + "pdf/Hello-documentation.pdf"
 cPdfHtml = readText(cDocs + "pdf/Hello-documentation.html")
 check(substr(cPdfHtml, 'id="p-guide"') > 0, "the pdf page has the guide")
@@ -67,6 +89,33 @@ func check lCondition, cName
 	else
 		? "FAIL " + cName
 		nFailed++
+	ok
+
+# the output of ringdoc check in a project folder
+func checkOutput cCli,cFolder
+	cDir = currentdir()
+	chdir(cFolder)
+	system("ring " + '"' + cCli + '"' + " check > ringdoc_check_output.txt")
+	cText = readText(cFolder + "ringdoc_check_output.txt")
+	remove(cFolder + "ringdoc_check_output.txt")
+	chdir(cDir)
+	return cText
+
+func makeFolders cFolder
+	if direxists(cFolder)
+		return
+	ok
+	if isWindows()
+		system('mkdir "' + substr(cFolder, "/", "\\") + '"')
+	else
+		system("mkdir -p '" + cFolder + "'")
+	ok
+
+func removeFolder cFolder
+	if isWindows()
+		system('rmdir /S /Q "' + substr(cFolder, "/", "\\") + '"')
+	else
+		system("rm -rf '" + cFolder + "'")
 	ok
 
 func readText cFile

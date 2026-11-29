@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checking the documentation · ringdoc</title>
+<meta name="description" content="ringdoc check finds the broken links, missing images, errors in the outputs and outputs that changed.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="galleries.html">Galleries and screenshots</a>
+<a href="pdf.html">The PDF</a>
+<a href="checking.html" class="cur">Checking the documentation</a>
+<a href="extending.html">Extending ringdoc</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Checking the documentation</h1><p class="lead">ringdoc check finds the broken links, missing images, errors in the outputs and outputs that changed.</p>
+<h2 id="the-command">The command<a class="anchor" href="#the-command">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc check [docproject.ring]</code></pre></div>
+<p>The site is built again (the outputs of the programs come from the cache), then every page is read and:</p>
+<ul><li>a link to a page of the project, or to a heading (<code>page.html#heading</code>), is checked;</li><li>a link to a file of the site (an image, a style, a script) is checked;</li><li>links to other sites (<code>http</code>, <code>https</code>, <code>mailto</code>) are counted but not followed;</li><li>a directive or a gallery that nobody knows is reported;</li><li>a Ring error in the output of a program is reported;</li><li>an output that is not the expected one is reported.</li></ul>
+<p>The last line is <code>ok: N links and files checked, no problem</code>, or <code>FAILED: N problem(s) ...</code> after the list of them. (Ring cannot set the exit code of a program, so a script that needs it looks for the word FAILED.)</p>
+<h2 id="expected-outputs">Expected outputs<a class="anchor" href="#expected-outputs">#</a></h2>
+<p>When a file <code>demo.ring.expected</code> is next to <code>demo.ring</code>, the output of <code>{{output:demo.ring}}</code> must be the same text (without the trailing newline). The documentation then tests the package: if a change of the package changes what a documented program prints, the next <code>build</code> prints a warning, and <code>check</code> reports it.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring demo.ring &gt; demo.ring.expected</code></pre></div>
+<p>The outputs of <code>build</code> are cached; <code>build --refresh</code> runs the programs again, and <code>check</code> after it uses the fresh outputs.</p>
+<h2 id="warnings-of-build">Warnings of build<a class="anchor" href="#warnings-of-build">#</a></h2>
+<p><code>ringdoc build</code> itself prints a <code>warning:</code> line for each Ring error in an output and each output that is not the expected one.</p>
+<div class="pager"><a href="pdf.html"><small>Previous</small>The PDF</a><a class="next" href="extending.html"><small>Next</small>Extending ringdoc</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

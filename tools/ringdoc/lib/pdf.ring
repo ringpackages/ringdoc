@@ -31,6 +31,9 @@ func dpPdf cProjectFile,lHtmlOnly
 	aPages = []
 	aKnown = []
 	for aPage in aDocPages
+		if pageIsHidden(aPage) and not dpGet(:pdfhidden,false)
+			loop
+		ok
 		if fexists(cDocs + "/" + aPage[1] + ".html")
 			aPages + aPage
 			aKnown + aPage[1]
