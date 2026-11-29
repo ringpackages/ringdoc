@@ -43,8 +43,6 @@ aDocProject = [
 ]
 ```
 
-Optional keys: `:root` (the folder the paths of the directives are relative to), `:template` (your own `page.template`), `:bin` (a folder added to PATH when programs run), `:hide`. A folder `assets/` in the project overrides `style.css` and `site.js`.
-
 ## PDF
 
 ```
@@ -55,8 +53,12 @@ One PDF of all the pages (cover, contents, bookmarks, links between pages inside
 
 ## Documentation
 
-The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/docproject.ring`; the built site is `docs/site/index.html` and the PDF `docs/site/pdf/ringdoc-documentation.pdf`. To rebuild: `cd docs; ringdoc build; ringdoc pdf`.
+The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/docproject.ring`; the built site is `docs/site/index.html` and the PDF `docs/site/pdf/ringdoc-documentation.pdf`. 
+
+To rebuild: `cd docs; ringdoc build; ringdoc pdf`.
 
 ## Example and tests
 
-`samples/UsingRingDoc/hello` is a small project. `ring samples/UsingRingDoc/tests/run.ring` builds it, makes its PDF and checks the pages.
+`samples/UsingRingDoc/hello` is a small project. 
+
+`ring samples/UsingRingDoc/tests/run.ring` builds it, makes its PDF and checks the pages.
