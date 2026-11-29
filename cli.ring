@@ -6,20 +6,24 @@
 #     ring cli.ring new <folder> [name]                       make the files of a new project in a folder
 #     ring cli.ring help
 
+# the arguments of the program (AppArguments works with ring cli.ring and with an executable made by Ring2EXE)
+load "stdlibcore.ring"
+aCliArgs = AppArguments()
+
 # the library is loaded from the folder of this file, so the command works from any folder
 cCliFile = filename()
 eval('load "' + left(cCliFile,len(cCliFile) - len("cli.ring")) + 'ringdoc.ring"')
 
 # the screenshots need the Windows API through ring-cffi: lib/shoot.ring is loaded (at the top level, for its globals) only for this command
-if isWindows() and len(sysargv) >= 3 and sysargv[3] = "shoot"
+if isWindows() and len(aCliArgs) >= 1 and aCliArgs[1] = "shoot"
 	eval('load "' + left(cCliFile,len(cCliFile) - len("cli.ring")) + 'lib/shoot.ring"')
 ok
 
 func main
 
 	cCommand = "help"
-	if len(sysargv) >= 3
-		cCommand = sysargv[3]
+	if len(aCliArgs) >= 1
+		cCommand = aCliArgs[1]
 	ok
 	switch cCommand
 	on "build"
@@ -47,11 +51,11 @@ func build
 
 	cProject = "docproject.ring"
 	lRefresh = False
-	for nArg = 4 to len(sysargv)
-		if sysargv[nArg] = "--refresh"
+	for nArg = 2 to len(aCliArgs)
+		if aCliArgs[nArg] = "--refresh"
 			lRefresh = True
 		else
-			cProject = sysargv[nArg]
+			cProject = aCliArgs[nArg]
 		ok
 	next
 	cFull = cProject
@@ -65,11 +69,11 @@ func makePdf
 
 	cProject = "docproject.ring"
 	lHtmlOnly = False
-	for nArg = 4 to len(sysargv)
-		if sysargv[nArg] = "--html-only"
+	for nArg = 2 to len(aCliArgs)
+		if aCliArgs[nArg] = "--html-only"
 			lHtmlOnly = True
 		else
-			cProject = sysargv[nArg]
+			cProject = aCliArgs[nArg]
 		ok
 	next
 	cFull = cProject
@@ -93,8 +97,8 @@ func shoot
 	cProject = "docproject.ring"
 	aNames = []
 	lMissing = False
-	for nArg = 4 to len(sysargv)
-		cArg = sysargv[nArg]
+	for nArg = 2 to len(aCliArgs)
+		cArg = aCliArgs[nArg]
 		if cArg = "--missing"
 			lMissing = True
 		but hasSuffix(cArg,".ring")
@@ -115,14 +119,14 @@ func shoot
 # The files of a new project: the project file and two pages
 func newProject
 
-	if len(sysargv) < 4
+	if len(aCliArgs) < 2
 		help()
 		return
 	ok
-	cFolder = sysargv[4]
+	cFolder = aCliArgs[2]
 	cName = "My package"
-	if len(sysargv) >= 5
-		cName = sysargv[5]
+	if len(aCliArgs) >= 3
+		cName = aCliArgs[3]
 	ok
 	if not direxists(cFolder)
 		makeFolder(cFolder)
