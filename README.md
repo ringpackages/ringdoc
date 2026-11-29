@@ -76,9 +76,3 @@ The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/
 ## Example and tests
 
 `examples/hello` is a small project. `ring tests/run.ring` (from this folder) builds it, makes its PDF and checks the pages.
-
-Building the 193 pages of the RingDotNet documentation with ringdoc gives article bodies identical to the pages RingDotNet made with its own tools.
-
-## Not yet
-
-RingDotNet still uses its own tools in `docs/tools`; moving it onto ringdoc is the next step.
