@@ -42,7 +42,9 @@ func main
 	else
 		? "Ring2EXE could not make ringdoc.exe (a C compiler is needed): a launcher is installed instead"
 		if isWindows()
-			write(cRing + "bin/ringdoc.bat","@echo off" + nl + '"%~dp0ring.exe" "%~dp0..	oolsingdocingdoc.ring" %*' + nl)
+			write(cRing + "bin/ringdoc.bat","@echo off" + nl + '"%~dp0ring.exe" "%~dp0..	ools
+ingdoc
+ingdoc.ring" %*' + nl)
 		else
 			write(cRing + "bin/ringdoc","#!/bin/sh" + nl + 'exec "$(dirname "$0")/ring" "$(dirname "$0")/../tools/ringdoc/ringdoc.ring" "$@"' + nl)
 			systemSilent("chmod +x " + cRing + "bin/ringdoc")
@@ -50,7 +52,8 @@ func main
 	ok
 	? "Done: run  ringdoc help"
 
-# Makes ring/bin/ringdoc.exe (ringdoc on Linux and macOS) from ringdoc.ring with Ring2EXE, which is next to the Ring interpreter that runs this setup.
+# Makes ring/bin/ringdoc.exe (ringdoc on Linux and macOS) from ringdoc.ring: on Windows locatevc.bat sets the C++ environment, then ring2exe ringdoc.ring -static
+# (Ring2EXE is next to the Ring interpreter that runs this setup).
 # Without a C compiler Ring2EXE makes a program that needs ring.ringo in the current folder: that one is not kept. Returns true when the program is made.
 func buildExe cTools,cRing
 
@@ -63,13 +66,22 @@ func buildExe cTools,cRing
 	chdir(cTools)
 	remove(cName)
 	remove("ring.ringo")
-	systemSilent('"' + cRing2Exe + '" ringdoc.ring')
+	if isWindows()
+		# the Visual C++ environment is set first (locatevc.bat), then Ring2EXE builds the static program
+		# (NoDefaultCurrentDirectoryInExePath is cleared: Ring2EXE starts its own batch file by name from the current folder)
+		cBat = "ringdoc_buildexe.bat"
+		write(cBat,"@echo off" + nl + "set NoDefaultCurrentDirectoryInExePath=" + nl + 'call "' + substr(exefolder(),"/","\") + '..\language\build\locatevc.bat"' + nl + '"' + substr(cRing2Exe,"/","\") + '.exe" ringdoc.ring -static' + nl)
+		systemSilent(".\" + cBat)
+		remove(cBat)
+	else
+		systemSilent('"' + cRing2Exe + '" ringdoc.ring -static')
+	ok
 	lOk = fexists(cName) and not fexists("ring.ringo")
 	remove("ring.ringo")
 	if lOk
 		remove(cRing + "bin/" + cName)
 		if isWindows()
-			systemSilent('move /Y "' + cName + '" "' + substr(cRing,"/","\") + 'bin' + cName + '" > nul')
+			systemSilent('move /Y "' + cName + '" "' + substr(cRing,"/","\") + "bin" + "\" + cName + '" > nul')
 		else
 			systemSilent("mv '" + cName + "' '" + cRing + "bin/" + cName + "'")
 		ok
