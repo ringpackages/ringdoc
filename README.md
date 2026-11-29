@@ -16,10 +16,15 @@ Create a project:
 ringdoc new mydocs "My Package"
 ```
 
-Build the site (run it in the folder of `docproject.ring`, or pass the file):
+Build the site (run it in the folder of `docproject.ring`):
 
 ```
 ringdoc build
+```
+
+Or pass the file:
+
+```
 ringdoc build path/to/docproject.ring --refresh
 ```
 
