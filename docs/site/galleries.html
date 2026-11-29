@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galleries and screenshots · ringdoc</title>
+<meta name="description" content="A card for each sample program of a folder, with the screenshot of its window, its comment, the command to run it and its source.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="galleries.html" class="cur">Galleries and screenshots</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Galleries and screenshots</h1><p class="lead">A card for each sample program of a folder, with the screenshot of its window, its comment, the command to run it and its source.</p>
+<h2 id="the-gallery-directive">The gallery directive<a class="anchor" href="#the-gallery-directive">#</a></h2>
+<p>A page has one line:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{gallery:samples}}</code></pre></div>
+<p>and the project file describes the gallery called <code>samples</code> in <code>:galleries</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:galleries = [
+	[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
+]</code></pre></div>
+<p>Each card has the name of the sample (made from the file name: <code>02_color_wheel.ring</code> is "Color wheel"), the comment at the top of the file as the description, the command, and the source in a folded block. Without a screenshot the card shows "no screenshot".</p>
+<h2 id="the-keys-of-a-gallery">The keys of a gallery<a class="anchor" href="#the-keys-of-a-gallery">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:name</code></td><td>the name used by <code>{{gallery:name}}</code></td></tr><tr><td><code>:folder</code></td><td>the folder of the programs, relative to <code>:root</code></td></tr><tr><td><code>:layout</code></td><td><code>"files"</code> (default): the <code>.ring</code> files of the folder; <code>"folders"</code>: <code>folder/Name/Name.ring</code></td></tr><tr><td><code>:skip</code></td><td>names of files or folders that are not samples</td></tr><tr><td><code>:needs</code></td><td>a program is a sample only when its text has one of these words</td></tr><tr><td><code>:prefix</code></td><td>the screenshot is <code>&lt;output&gt;/&lt;shots&gt;/&lt;prefix&gt;&lt;name&gt;.png</code>; <code>:shots</code> of the project is <code>img/shots</code> by default</td></tr><tr><td><code>:run</code></td><td>the command shown on the card; <code>{file}</code>, <code>{name}</code> and <code>{folder}</code> are replaced</td></tr><tr><td><code>:args</code></td><td><code>[ ["name", "--draw"] ]</code>: arguments of a program when it is photographed</td></tr><tr><td><code>:delays</code></td><td><code>[ ["name", 3500] ]</code>: milliseconds to wait for the window; <code>:delay</code> (3000) is for the others</td></tr></tbody></table></div>
+<h2 id="the-screenshots">The screenshots<a class="anchor" href="#the-screenshots">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring shoot [docproject.ring] [gallery ...] [--missing]</code></pre></div>
+<p>starts each program, waits for its window, captures it and closes the program. <code>--missing</code> leaves the samples that have a screenshot already, and gallery names limit the work to those galleries. Then <code>build</code> shows the pictures.</p>
+<p>This works on Windows only: the window is captured with the Windows API called through <a href="https://github.com/ysdragon/ring-cffi">ring-cffi</a> (<code>ringpm install ring-cffi from ysdragon</code>), and the PNG is written by GDI+.</p>
+<p>The project may set <code>:ringexe</code> (the command that runs a Ring program, <code>ring</code> by default) and <code>:bin</code> (a folder put first in PATH while the programs run).</p>
+<div class="callout note"><span class="t">Note</span><p>The galleries of RingDotNet (Windows Forms, WPF, applications, Avalonia: 190 cards) made this way are identical to the pages made by its own tools.</p></div>
+<div class="pager"><a href="directives.html"><small>Previous</small>Directives</a><a class="next" href="pdf.html"><small>Next</small>The PDF</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

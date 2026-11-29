@@ -30,6 +30,7 @@
 <a href="project-file.html">The project file</a>
 <a href="markdown.html">Writing pages</a>
 <a href="directives.html">Directives</a>
+<a href="galleries.html">Galleries and screenshots</a>
 <a href="pdf.html">The PDF</a>
 <a href="theming.html">Templates and styles</a>
 <h4>Reference</h4>
@@ -64,9 +65,13 @@ aDocProject = [
 	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
 	:source = <span class="s">"src"</span>,
 	:output = <span class="s">"docs"</span>,
+	:galleries = [
+		[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
+	],
 	:pages = [
 		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"samples"</span>,<span class="s">"Samples"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
 	]
 ]</code></pre></div>

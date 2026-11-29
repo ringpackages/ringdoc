@@ -61,8 +61,13 @@ Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlightin
 | `{{functions:path}}` | a table of the functions and methods of a Ring file with their comments |
 | `{{reference:a.ring b.ring}}` | the reference of the source: a table of the functions, a section for each class with its attributes and methods, each with the comment above it |
 | `{{index:a.ring b.ring}}` | an alphabetical list of the functions and classes, linked to the entries of `{{reference:}}` on the same page |
+| `{{gallery:name}}` | the cards of a gallery (`:galleries` in the project file): screenshot, comment, command and source of each sample program |
 
 A comment is the `#` or `//` lines just above a function, class or attribute (a blank line ends it). After the first `class` line every `func` is a method (the order of Ring: statements, functions, classes). Members after `private` and the names in `:hide` are left out.
+
+## Galleries and screenshots
+
+`{{gallery:name}}` shows a card for each program of a folder. `ring cli.ring shoot [gallery ...] [--missing]` makes the screenshots of their windows (Windows, ring-cffi). See the documentation page "Galleries and screenshots". The 190 cards of the RingDotNet galleries made with ringdoc are identical to the ones made by its own tools.
 
 ## Documentation
 
@@ -76,4 +81,4 @@ Building the 193 pages of the RingDotNet documentation with ringdoc gives articl
 
 ## Not yet
 
-The gallery of screenshots is still in RingDotNet's own tools (`docs/tools`); it is to move here.
+RingDotNet still uses its own tools in `docs/tools`; moving it onto ringdoc is the next step.

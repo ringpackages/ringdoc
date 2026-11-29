@@ -447,6 +447,9 @@ func directiveHtml cCmd
 	if hasPrefix(cCmd,"functions:")
 		return functionsTable(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok
+	if hasPrefix(cCmd,"gallery:")
+		return galleryHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
+	ok
 	if hasPrefix(cCmd,"reference:")
 		return referenceHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok

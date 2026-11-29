@@ -10,9 +10,13 @@ aDocProject = [
 	:footer = "Hello - an example of a documentation made with ringdoc.",
 	:source = "src",
 	:output = "docs",
+	:galleries = [
+		[ :name = "samples", :folder = "samples", :prefix = "hello-", :run = "ring samples/{file}" ]
+	],
 	:pages = [
 		["index","Overview","Start"],
 		["guide","Guide","Start"],
+		["samples","Samples","Start"],
 		["reference","Reference","Reference"]
 	]
 ]

@@ -73,7 +73,7 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
 .plaincover small { font-size: 13px; color: #aab; }
 </style></head><body>
 <section class="cover"><div class="plaincover"><h1>ringdoc</h1><p>documentation for Ring packages</p><small>A documentation generator for Ring packages, written in Ring</small></div></section>
-<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li></ol><h2>Guide</h2><ol><li><a href="#p-project-file">The project file</a></li><li><a href="#p-markdown">Writing pages</a></li><li><a href="#p-directives">Directives</a></li><li><a href="#p-pdf">The PDF</a></li><li><a href="#p-theming">Templates and styles</a></li></ol><h2>Reference</h2><ol><li><a href="#p-reference">Reference</a></li><li><a href="#p-tests">Tests and fidelity</a></li></ol></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li></ol><h2>Guide</h2><ol><li><a href="#p-project-file">The project file</a></li><li><a href="#p-markdown">Writing pages</a></li><li><a href="#p-directives">Directives</a></li><li><a href="#p-galleries">Galleries and screenshots</a></li><li><a href="#p-pdf">The PDF</a></li><li><a href="#p-theming">Templates and styles</a></li></ol><h2>Reference</h2><ol><li><a href="#p-reference">Reference</a></li><li><a href="#p-tests">Tests and fidelity</a></li></ol></section>
 <main><section class="part" id="p-index"><article>
 
 <h2 id="p-index-what-it-is">What it is<a class="anchor" href="#p-index-what-it-is">#</a></h2>
@@ -112,9 +112,13 @@ aDocProject = [
 	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
 	:source = <span class="s">"src"</span>,
 	:output = <span class="s">"docs"</span>,
+	:galleries = [
+		[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
+	],
 	:pages = [
 		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"samples"</span>,<span class="s">"Samples"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
 	]
 ]</code></pre></div>
@@ -148,13 +152,14 @@ aDocProject = [
 	:source = <span class="s">"src"</span>,
 	:output = <span class="s">"site"</span>,
 	:root = <span class="s">".."</span>,
-	:hide = [ <span class="s">"main"</span>, <span class="s">"help"</span>, <span class="s">"build"</span>, <span class="s">"makePdf"</span>, <span class="s">"newProject"</span> ],
+	:hide = [ <span class="s">"main"</span>, <span class="s">"help"</span>, <span class="s">"build"</span>, <span class="s">"makePdf"</span>, <span class="s">"newProject"</span>, <span class="s">"shoot"</span> ],
 	:pages = [
 		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"getting-started"</span>,<span class="s">"Getting started"</span>,<span class="s">"Start"</span>],
 		[<span class="s">"project-file"</span>,<span class="s">"The project file"</span>,<span class="s">"Guide"</span>],
 		[<span class="s">"markdown"</span>,<span class="s">"Writing pages"</span>,<span class="s">"Guide"</span>],
 		[<span class="s">"directives"</span>,<span class="s">"Directives"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"galleries"</span>,<span class="s">"Galleries and screenshots"</span>,<span class="s">"Guide"</span>],
 		[<span class="s">"pdf"</span>,<span class="s">"The PDF"</span>,<span class="s">"Guide"</span>],
 		[<span class="s">"theming"</span>,<span class="s">"Templates and styles"</span>,<span class="s">"Guide"</span>],
 		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>],
@@ -210,7 +215,27 @@ Bonjour, Ring!</code></pre></div>
 <p>A comment is the <code>#</code> or <code>//</code> lines just above a function, class or attribute; a blank line ends it. After the first <code>class</code> line every <code>func</code> is a method of the class, the order of Ring (statements, functions, classes). The members after <code>private</code> and the names in <code>:hide</code> are left out.</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:examples/hello/hello.ring}}</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-directives-fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="p-directives-fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="p-directives-class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-directives-m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="p-directives-m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
-<div class="pager"><a href="#p-markdown"><small>Previous</small>Writing pages</a><a class="next" href="#p-pdf"><small>Next</small>The PDF</a></div>
+<div class="pager"><a href="#p-markdown"><small>Previous</small>Writing pages</a><a class="next" href="#p-galleries"><small>Next</small>Galleries and screenshots</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-galleries"><article>
+<h1>Galleries and screenshots</h1><p class="lead">A card for each sample program of a folder, with the screenshot of its window, its comment, the command to run it and its source.</p>
+<h2 id="p-galleries-the-gallery-directive">The gallery directive<a class="anchor" href="#p-galleries-the-gallery-directive">#</a></h2>
+<p>A page has one line:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{gallery:samples}}</code></pre></div>
+<p>and the project file describes the gallery called <code>samples</code> in <code>:galleries</code>:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:galleries = [
+	[ :name = <span class="s">"samples"</span>, :folder = <span class="s">"samples"</span>, :prefix = <span class="s">"hello-"</span>, :run = <span class="s">"ring samples/{file}"</span> ]
+]</code></pre></div>
+<p>Each card has the name of the sample (made from the file name: <code>02_color_wheel.ring</code> is "Color wheel"), the comment at the top of the file as the description, the command, and the source in a folded block. Without a screenshot the card shows "no screenshot".</p>
+<h2 id="p-galleries-the-keys-of-a-gallery">The keys of a gallery<a class="anchor" href="#p-galleries-the-keys-of-a-gallery">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:name</code></td><td>the name used by <code>{{gallery:name}}</code></td></tr><tr><td><code>:folder</code></td><td>the folder of the programs, relative to <code>:root</code></td></tr><tr><td><code>:layout</code></td><td><code>"files"</code> (default): the <code>.ring</code> files of the folder; <code>"folders"</code>: <code>folder/Name/Name.ring</code></td></tr><tr><td><code>:skip</code></td><td>names of files or folders that are not samples</td></tr><tr><td><code>:needs</code></td><td>a program is a sample only when its text has one of these words</td></tr><tr><td><code>:prefix</code></td><td>the screenshot is <code>&lt;output&gt;/&lt;shots&gt;/&lt;prefix&gt;&lt;name&gt;.png</code>; <code>:shots</code> of the project is <code>img/shots</code> by default</td></tr><tr><td><code>:run</code></td><td>the command shown on the card; <code>{file}</code>, <code>{name}</code> and <code>{folder}</code> are replaced</td></tr><tr><td><code>:args</code></td><td><code>[ ["name", "--draw"] ]</code>: arguments of a program when it is photographed</td></tr><tr><td><code>:delays</code></td><td><code>[ ["name", 3500] ]</code>: milliseconds to wait for the window; <code>:delay</code> (3000) is for the others</td></tr></tbody></table></div>
+<h2 id="p-galleries-the-screenshots">The screenshots<a class="anchor" href="#p-galleries-the-screenshots">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring shoot [docproject.ring] [gallery ...] [--missing]</code></pre></div>
+<p>starts each program, waits for its window, captures it and closes the program. <code>--missing</code> leaves the samples that have a screenshot already, and gallery names limit the work to those galleries. Then <code>build</code> shows the pictures.</p>
+<p>This works on Windows only: the window is captured with the Windows API called through <a href="https://github.com/ysdragon/ring-cffi">ring-cffi</a> (<code>ringpm install ring-cffi from ysdragon</code>), and the PNG is written by GDI+.</p>
+<p>The project may set <code>:ringexe</code> (the command that runs a Ring program, <code>ring</code> by default) and <code>:bin</code> (a folder put first in PATH while the programs run).</p>
+<div class="callout note"><span class="t">Note</span><p>The galleries of RingDotNet (Windows Forms, WPF, applications, Avalonia: 190 cards) made this way are identical to the pages made by its own tools.</p></div>
+<div class="pager"><a href="#p-directives"><small>Previous</small>Directives</a><a class="next" href="#p-pdf"><small>Next</small>The PDF</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
 </article></section><section class="part" id="p-pdf"><article>
 <h1>The PDF</h1><p class="lead">One PDF of all the pages, with a cover, contents and bookmarks.</p>
@@ -223,7 +248,7 @@ Bonjour, Ring!</code></pre></div>
 <h2 id="p-pdf-the-cover">The cover<a class="anchor" href="#p-pdf-the-cover">#</a></h2>
 <p>The default cover is a plain page with the name, the tagline and the description. A file <code>cover.svg</code> in the project folder replaces it: <code>@NAME@</code> and <code>@TAGLINE@</code> in the file are replaced by the name and the tagline.</p>
 <div class="callout tip"><span class="t">Tip</span><p><code>pdf --html-only</code> makes just the HTML page, useful to look at the print layout in a browser.</p></div>
-<div class="pager"><a href="#p-directives"><small>Previous</small>Directives</a><a class="next" href="#p-theming"><small>Next</small>Templates and styles</a></div>
+<div class="pager"><a href="#p-galleries"><small>Previous</small>Galleries and screenshots</a><a class="next" href="#p-theming"><small>Next</small>Templates and styles</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
 </article></section><section class="part" id="p-theming"><article>
 <h1>Templates and styles</h1><p class="lead">Change how the site and the PDF look.</p>

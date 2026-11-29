@@ -2,12 +2,18 @@
 #
 #     ring cli.ring build [docproject.ring] [--refresh]       make the HTML of a project (the project file is docproject.ring in the current folder)
 #     ring cli.ring pdf [docproject.ring] [--html-only]       one PDF of all the pages (headless Chrome or Edge); the site is built first when needed
+#     ring cli.ring shoot [docproject.ring] [gallery ...] [--missing]   screenshots of the programs of the galleries (Windows, ring-cffi)
 #     ring cli.ring new <folder> [name]                       make the files of a new project in a folder
 #     ring cli.ring help
 
 # the library is loaded from the folder of this file, so the command works from any folder
 cCliFile = filename()
 eval('load "' + left(cCliFile,len(cCliFile) - len("cli.ring")) + 'ringdoc.ring"')
+
+# the screenshots need the Windows API through ring-cffi: lib/shoot.ring is loaded (at the top level, for its globals) only for this command
+if isWindows() and len(sysargv) >= 3 and sysargv[3] = "shoot"
+	eval('load "' + left(cCliFile,len(cCliFile) - len("cli.ring")) + 'lib/shoot.ring"')
+ok
 
 func main
 
@@ -20,6 +26,8 @@ func main
 		build()
 	on "pdf"
 		makePdf()
+	on "shoot"
+		shoot()
 	on "new"
 		newProject()
 	other
@@ -32,6 +40,7 @@ func help
 	? ""
 	? "    ring cli.ring build [docproject.ring] [--refresh]"
 	? "    ring cli.ring pdf [docproject.ring] [--html-only]"
+	? "    ring cli.ring shoot [docproject.ring] [gallery ...] [--missing]"
 	? "    ring cli.ring new <folder> [name]"
 
 func build
@@ -73,6 +82,35 @@ func makePdf
 	else
 		? "-> " + cResult
 	ok
+
+# The screenshots of the galleries: the windows of the sample programs (Windows only, needs ring-cffi)
+func shoot
+
+	if not isWindows()
+		? "shoot works on Windows only"
+		return
+	ok
+	cProject = "docproject.ring"
+	aNames = []
+	lMissing = False
+	for nArg = 4 to len(sysargv)
+		cArg = sysargv[nArg]
+		if cArg = "--missing"
+			lMissing = True
+		but hasSuffix(cArg,".ring")
+			cProject = cArg
+		else
+			aNames + cArg
+		ok
+	next
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	aResults = dpShoot(cFull,aNames,lMissing)
+	for cLine in aResults
+		? cLine
+	next
 
 # The files of a new project: the project file and two pages
 func newProject

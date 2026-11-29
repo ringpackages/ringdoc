@@ -42,6 +42,11 @@ check(substr(cRef, 'id="m-Greeter-say"') > 0, "{{reference:}} has the methods of
 check(substr(cRef, 'id="fn-greet"') > 0, "{{reference:}} has the functions")
 check(substr(cRef, 'href="#class-Greeter"') > 0, "{{index:}} links to the entries")
 check(substr(cRef, "<td><code>cLanguage</code></td>") > 0, "{{reference:}} lists the attributes of the class")
+cSamples = readText(cDocs + "samples.html")
+check(substr(cSamples, 'class="item"') > 0, "{{gallery:}} has a card for a sample")
+check(substr(cSamples, "Says hello to Ring") > 0, "the card has the comment of the program")
+check(substr(cSamples, "ring samples/01_hello.ring") > 0, "the card has the command")
+check(substr(cSamples, "no screenshot") > 0, "a sample without a screenshot says so")
 cPdf = cDocs + "pdf/Hello-documentation.pdf"
 cPdfHtml = readText(cDocs + "pdf/Hello-documentation.html")
 check(substr(cPdfHtml, 'id="p-guide"') > 0, "the pdf page has the guide")
