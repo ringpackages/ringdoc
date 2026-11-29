@@ -1,4 +1,4 @@
-# ringdoc
+# RingDoc
 
 A documentation generator for Ring packages, written in Ring. It makes a static HTML site (sidebar, search, syntax highlighting, previous/next links) from Markdown pages, and it can show the source and the real output of the Ring programs of a package.
 
