@@ -137,6 +137,7 @@ func refItems cPaths
 	next
 	return aAll
 
+# the id of an entry on the page: class-<name>, fn-<name> or m-<class>-<name>
 func refId cKind,cName,cClass
 
 	if cKind = "class"
@@ -147,6 +148,7 @@ func refId cKind,cName,cClass
 	ok
 	return "m-" + cClass + "-" + cName
 
+# a comment as HTML (inline Markdown), or "" when there is none
 func refComment cText
 
 	if cText = ""
@@ -181,6 +183,7 @@ func referenceHtml cPaths
 	next
 	return cOut
 
+# the section of a class: the parent, the comment, the table of attributes and the table of methods
 func refClassHtml aClass,aItems
 
 	cName = aClass[2]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The PDF · ringdoc</title>
+<meta name="description" content="One PDF of all the pages, with a cover, contents and bookmarks.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="pdf.html" class="cur">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>The PDF</h1><p class="lead">One PDF of all the pages, with a cover, contents and bookmarks.</p>
+<h2 id="make-it">Make it<a class="anchor" href="#make-it">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring pdf</code></pre></div>
+<p>The site is built first when its pages are missing. The files are <code>&lt;output&gt;/pdf/&lt;name&gt;-documentation.html</code> and <code>.pdf</code>. The PDF is printed by headless Chrome or Edge; without one, only the HTML page is made and it can be printed to PDF from any browser.</p>
+<h2 id="what-is-in-it">What is in it<a class="anchor" href="#what-is-in-it">#</a></h2>
+<ul><li>a cover, then the contents (the groups of <code>:pages</code>);</li><li>every page in the order of the project, each on a new page;</li><li>links between pages that go to the place inside the PDF, and bookmarks for the outline of the viewer;</li><li>the folded source blocks are open;</li><li>cards and rows of numbers become tables.</li></ul>
+<p>A link to something that is not a page of the project is shown as plain text.</p>
+<h2 id="the-cover">The cover<a class="anchor" href="#the-cover">#</a></h2>
+<p>The default cover is a plain page with the name, the tagline and the description. A file <code>cover.svg</code> in the project folder replaces it: <code>@NAME@</code> and <code>@TAGLINE@</code> in the file are replaced by the name and the tagline.</p>
+<div class="callout tip"><span class="t">Tip</span><p><code>pdf --html-only</code> makes just the HTML page, useful to look at the print layout in a browser.</p></div>
+<div class="pager"><a href="directives.html"><small>Previous</small>Directives</a><a class="next" href="theming.html"><small>Next</small>Templates and styles</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

@@ -40,7 +40,17 @@ aPackageInfo = [
 		"examples/hello/src/index.md",
 		"examples/hello/src/guide.md",
 		"examples/hello/src/reference.md",
-		"tests/run.ring"
+		"tests/run.ring",
+		"docs/docproject.ring",
+		"docs/src/index.md",
+		"docs/src/getting-started.md",
+		"docs/src/project-file.md",
+		"docs/src/markdown.md",
+		"docs/src/directives.md",
+		"docs/src/pdf.md",
+		"docs/src/theming.md",
+		"docs/src/reference.md",
+		"docs/src/tests.md"
 	],
 	:ringfolderfiles = 	[
 

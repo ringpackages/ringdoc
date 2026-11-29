@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The project file · ringdoc</title>
+<meta name="description" content="docproject.ring is a Ring file with one list, aDocProject.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html" class="cur">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>The project file</h1><p class="lead">docproject.ring is a Ring file with one list, aDocProject.</p>
+<h2 id="the-keys">The keys<a class="anchor" href="#the-keys">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>:name</code></td><td>the name of the project (title of every page, name of the PDF)</td><td></td></tr><tr><td><code>:tagline</code></td><td>a few words under the name</td><td></td></tr><tr><td><code>:logo</code></td><td>the letters in the logo box</td><td></td></tr><tr><td><code>:description</code></td><td>the sentence used as the description of the pages and on the cover</td><td></td></tr><tr><td><code>:footer</code></td><td>the text of the footer</td><td></td></tr><tr><td><code>:source</code></td><td>the folder of the Markdown pages, relative to the project file</td><td><code>src</code></td></tr><tr><td><code>:output</code></td><td>the folder of the site</td><td><code>docs</code></td></tr><tr><td><code>:root</code></td><td>the folder that the paths of the directives are relative to</td><td>the project folder</td></tr><tr><td><code>:template</code></td><td>your own <code>page.template</code></td><td>the template of ringdoc</td></tr><tr><td><code>:bin</code></td><td>a folder added to PATH when the programs of <code>{{output:}}</code> run</td><td></td></tr><tr><td><code>:hide</code></td><td>names of functions left out of <code>{{reference:}}</code> and <code>{{functions:}}</code></td><td></td></tr><tr><td><code>:pages</code></td><td>the list of the pages: <code>[file, title, group]</code></td><td></td></tr></tbody></table></div>
+<h2 id="the-pages">The pages<a class="anchor" href="#the-pages">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:pages = [
+	[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+	[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+	[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
+]</code></pre></div>
+<p><code>file</code> is the name of a Markdown file in <code>:source</code> without <code>.md</code>. The title is used in the sidebar (a <code>title:</code> line in the page can replace it for the heading). The order of the list is the order of the pages, and the previous/next links follow it.</p>
+<h2 id="this-project">This project<a class="anchor" href="#this-project">#</a></h2>
+<p>The file of the documentation you are reading:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The documentation of ringdoc, made with ringdoc:</span>
+<span class="c">#</span>
+<span class="c">#     ring ../cli.ring build        (in this folder)</span>
+<span class="c">#     ring ../cli.ring pdf</span>
+
+aDocProject = [
+	:name = <span class="s">"ringdoc"</span>,
+	:tagline = <span class="s">"documentation for Ring packages"</span>,
+	:logo = <span class="s">"rd"</span>,
+	:description = <span class="s">"A documentation generator for Ring packages, written in Ring"</span>,
+	:footer = <span class="s">"ringdoc - documentation made with ringdoc."</span>,
+	:source = <span class="s">"src"</span>,
+	:output = <span class="s">"site"</span>,
+	:root = <span class="s">".."</span>,
+	:hide = [ <span class="s">"main"</span>, <span class="s">"help"</span>, <span class="s">"build"</span>, <span class="s">"makePdf"</span>, <span class="s">"newProject"</span> ],
+	:pages = [
+		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"getting-started"</span>,<span class="s">"Getting started"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"project-file"</span>,<span class="s">"The project file"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"markdown"</span>,<span class="s">"Writing pages"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"directives"</span>,<span class="s">"Directives"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"pdf"</span>,<span class="s">"The PDF"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"theming"</span>,<span class="s">"Templates and styles"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>],
+		[<span class="s">"tests"</span>,<span class="s">"Tests and fidelity"</span>,<span class="s">"Reference"</span>]
+	]
+]</code></pre></div>
+<div class="pager"><a href="getting-started.html"><small>Previous</small>Getting started</a><a class="next" href="markdown.html"><small>Next</small>Writing pages</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

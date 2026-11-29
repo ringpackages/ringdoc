@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Templates and styles · ringdoc</title>
+<meta name="description" content="Change how the site and the PDF look.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html" class="cur">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Templates and styles</h1><p class="lead">Change how the site and the PDF look.</p>
+<h2 id="the-page-template">The page template<a class="anchor" href="#the-page-template">#</a></h2>
+<p>The template of the pages is <code>templates/page.template</code>. A project may have its own <code>page.template</code> and name it in <code>:template</code>. The values are written as <code>%(name)s</code>:</p>
+<div class="tablewrap"><table><thead><tr><th>Value</th><th>Is</th></tr></thead><tbody><tr><td><code>title</code>, <code>lead</code></td><td>the title and the sentence of the page</td></tr><tr><td><code>sitename</code>, <code>tagline</code>, <code>logo</code>, <code>footer</code></td><td>the keys of the project</td></tr><tr><td><code>sidebar</code></td><td>the navigation</td></tr><tr><td><code>tocaside</code></td><td>the table of contents of the page</td></tr><tr><td><code>body</code></td><td>the content</td></tr><tr><td><code>prev</code>, <code>next</code></td><td>the links to the neighbours</td></tr><tr><td><code>root</code>, <code>head</code></td><td>the path to the root and extra items for the head of the page</td></tr></tbody></table></div>
+<h2 id="styles-and-script">Styles and script<a class="anchor" href="#styles-and-script">#</a></h2>
+<p><code>assets/style.css</code> and <code>assets/site.js</code> are copied to the site. Files of the same names in the folder <code>assets/</code> of the project are used in their place, so a project can change the colours or add behaviour.</p>
+<h2 id="the-pdf">The PDF<a class="anchor" href="#the-pdf">#</a></h2>
+<p><code>assets/pdf.css</code> is the print style. The <code>assets/pdf.css</code> of a project is added after it, and a <code>pdfdoc.template</code> in the project replaces the document of the PDF (<code>%(css)s</code>, <code>%(cover)s</code>, <code>%(toc)s</code>, <code>%(parts)s</code>).</p>
+<div class="pager"><a href="pdf.html"><small>Previous</small>The PDF</a><a class="next" href="reference.html"><small>Next</small>Reference</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

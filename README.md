@@ -64,6 +64,10 @@ Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlightin
 
 A comment is the `#` or `//` lines just above a function, class or attribute (a blank line ends it). After the first `class` line every `func` is a method (the order of Ring: statements, functions, classes). Members after `private` and the names in `:hide` are left out.
 
+## Documentation
+
+The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/docproject.ring`; the built site is `docs/site/index.html` and the PDF `docs/site/pdf/ringdoc-documentation.pdf`. To rebuild: `cd docs; ring ../cli.ring build; ring ../cli.ring pdf`.
+
 ## Example and tests
 
 `examples/hello` is a small project. `ring tests/run.ring` (from this folder) builds it, makes its PDF and checks the pages.

@@ -302,6 +302,7 @@ func rewriteLinks cBody,cName,aKnown
 	next
 	return joinList(aOut,"")
 
+# the href of a link in the PDF: a page of the project becomes #p-<page>, an outside address stays, anything else is marked to lose its link
 func linkText cHref,cName,aKnown
 
 	if hasPrefix(cHref,"http://") or hasPrefix(cHref,"https://") or hasPrefix(cHref,"mailto:")

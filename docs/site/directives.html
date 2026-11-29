@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directives · ringdoc</title>
+<meta name="description" content="A line with a directive in a page is replaced by a file, an output or a reference made from the package.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html" class="cur">Directives</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Directives</h1><p class="lead">A line with a directive in a page is replaced by a file, an output or a reference made from the package.</p>
+<h2 id="files">Files<a class="anchor" href="#files">#</a></h2>
+<p>The paths of the directives are relative to <code>:root</code> of the project. <code>{{file:}}</code> shows the file as it is in a code block, <code>{{source:}}</code> shows it in a block that starts folded.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:examples/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
+
+? greet(<span class="s">"Ring"</span>)
+oGreeter = <span class="k">new</span> <span class="t">Greeter</span>(<span class="s">"fr"</span>)
+? oGreeter.<span class="f">say</span>(<span class="s">"Ring"</span>)</code></pre></div>
+<h2 id="output">Output<a class="anchor" href="#output">#</a></h2>
+<p><code>{{output:demo.ring}}</code> runs the program and shows what it prints. The output is kept in <code>.ringdoc-cache</code> in the project folder; <code>build --refresh</code> runs it again. Arguments follow the path: <code>{{output:tool.ring --demo}}</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:examples/hello/demo.ring}}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Hello, Ring!
+Bonjour, Ring!</code></pre></div>
+<h2 id="functions">Functions<a class="anchor" href="#functions">#</a></h2>
+<p><code>{{functions:file.ring}}</code> is a table of the functions and methods of a Ring file and the comment above each.</p>
+<h2 id="reference">Reference<a class="anchor" href="#reference">#</a></h2>
+<p><code>{{reference:a.ring b.ring}}</code> is the full reference of the files: a table of the functions, then a section for each class with its attributes and methods. <code>{{index:a.ring b.ring}}</code> is an alphabetical list of the names linked to them on the same page.</p>
+<p>A comment is the <code>#</code> or <code>//</code> lines just above a function, class or attribute; a blank line ends it. After the first <code>class</code> line every <code>func</code> is a method of the class, the order of Ring (statements, functions, classes). The members after <code>private</code> and the names in <code>:hide</code> are left out.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:examples/hello/hello.ring}}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
+<div class="pager"><a href="markdown.html"><small>Previous</small>Writing pages</a><a class="next" href="pdf.html"><small>Next</small>The PDF</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

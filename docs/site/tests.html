@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tests and fidelity · ringdoc</title>
+<meta name="description" content="How ringdoc is checked.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html" class="cur">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Tests and fidelity</h1><p class="lead">How ringdoc is checked.</p>
+<h2 id="the-test">The test<a class="anchor" href="#the-test">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring tests/run.ring</code></pre></div>
+<p>builds <code>examples/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
+<h2 id="same-pages-as-ringdotnet">Same pages as RingDotNet<a class="anchor" href="#same-pages-as-ringdotnet">#</a></h2>
+<p>ringdoc was made from the tools of the RingDotNet documentation. Building the 193 Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.</p>
+<div class="pager"><a href="reference.html"><small>Previous</small>Reference</a><span></span></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

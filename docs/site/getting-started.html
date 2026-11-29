@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · ringdoc</title>
+<meta name="description" content="Make a documentation project, build it, and open the site.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">rd</span>ringdoc<small>documentation for Ring packages</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="getting-started.html" class="cur">Getting started</a>
+<h4>Guide</h4>
+<a href="project-file.html">The project file</a>
+<a href="markdown.html">Writing pages</a>
+<a href="directives.html">Directives</a>
+<a href="pdf.html">The PDF</a>
+<a href="theming.html">Templates and styles</a>
+<h4>Reference</h4>
+<a href="reference.html">Reference</a>
+<a href="tests.html">Tests and fidelity</a>
+</nav>
+<main>
+<article>
+<h1>Getting started</h1><p class="lead">Make a documentation project, build it, and open the site.</p>
+<h2 id="make-a-project">Make a project<a class="anchor" href="#make-a-project">#</a></h2>
+<p>In the folder of your package:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring new docs "My Package"</code></pre></div>
+<p>This makes <code>docs/docproject.ring</code> and two pages, <code>docs/src/index.md</code> and <code>docs/src/guide.md</code>.</p>
+<h2 id="build">Build<a class="anchor" href="#build">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd docs
+ring path/to/ringdoc/cli.ring build</code></pre></div>
+<p>The site is in <code>docs/docs/</code> by default (the <code>:output</code> key); open <code>index.html</code>. The first build runs the Ring programs shown by <code>{{output:}}</code>; later builds use the saved outputs. Use <code>--refresh</code> to run them again.</p>
+<h2 id="the-commands">The commands<a class="anchor" href="#the-commands">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>build [docproject.ring] [--refresh]</code></td><td>makes the HTML site and the search index</td></tr><tr><td><code>pdf [docproject.ring] [--html-only]</code></td><td>makes one PDF (the site is built first when needed)</td></tr><tr><td><code>new &lt;folder&gt; [name]</code></td><td>makes the files of a new project</td></tr><tr><td><code>help</code></td><td>lists the commands</td></tr></tbody></table></div>
+<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of <code>cli.ring</code>.</p>
+<h2 id="a-complete-small-example">A complete small example<a class="anchor" href="#a-complete-small-example">#</a></h2>
+<p><code>examples/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
+<span class="c">#</span>
+<span class="c">#     ring ../../cli.ring build</span>
+
+aDocProject = [
+	:name = <span class="s">"Hello"</span>,
+	:tagline = <span class="s">"an example"</span>,
+	:logo = <span class="s">"H"</span>,
+	:description = <span class="s">"A tiny Ring package that shows what ringdoc makes"</span>,
+	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
+	:source = <span class="s">"src"</span>,
+	:output = <span class="s">"docs"</span>,
+	:pages = [
+		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
+	]
+]</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p>Pages are listed in <code>:pages</code> as <code>[file, title, group]</code>. The groups, in the order of first use, are the sections of the sidebar.</p></div>
+<div class="pager"><a href="index.html"><small>Previous</small>Overview</a><a class="next" href="project-file.html"><small>Next</small>The project file</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>

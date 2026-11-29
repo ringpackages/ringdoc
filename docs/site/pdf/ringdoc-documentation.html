@@ -1,0 +1,262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ringdoc documentation</title>
+<base href="../"><link rel="stylesheet" href="assets/style.css"><style>
+@page { size: A4; margin: 16mm 14mm 18mm 14mm; }
+:root { --side: 0px; }
+html { scroll-padding-top: 0; font-size: 15px; }
+body { background: #fff; color: #1e2030; font-size: 15px; line-height: 1.55; }
+main { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+article { max-width: none !important; }
+.part { break-before: page; }
+.part h1 { break-after: avoid; }
+@page cover { size: A4; margin: 0; }
+.cover { page: cover; width: 210mm; height: 296.5mm; overflow: hidden; margin: 0; padding: 0; background: #0f0a30; }
+.cover svg { display: block; width: 210mm; height: 296.5mm; }
+.doc-contents { break-before: page; }
+.doc-contents h2 { margin-top: 18px; font-size: 18px; border: 0; }
+.doc-contents ol { margin: 4px 0 0 0; padding: 0; list-style: none; columns: 2; column-gap: 24px; }
+.doc-contents li { break-inside: avoid; }
+.anchor, .copy, .copy-btn, button { display: none !important; }
+pre { white-space: pre-wrap !important; word-break: break-word; font-size: 11.5px !important; max-height: none !important; overflow: visible !important; }
+pre code { white-space: pre-wrap !important; }
+.tablewrap { overflow: visible !important; border: 1px solid #d9dcea; }
+table { width: 100% !important; max-width: 100% !important; table-layout: auto; font-size: 12.5px; }
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+th, td { word-break: normal; overflow-wrap: break-word; min-width: 0; }
+td:first-child, th:first-child { hyphens: none; }
+td code, th code, td pre { white-space: pre-wrap !important; word-break: normal; overflow-wrap: break-word; }
+.gallery { display: block !important; margin: 10px 0 !important; }
+.item { display: block !important; break-inside: auto; margin: 0 0 16px; box-shadow: none !important; overflow: visible !important; }
+.item .pic { display: block !important; text-align: center; min-height: 0 !important; padding: 12px !important; }
+.item .pic img { max-height: 170px !important; width: auto; box-shadow: 0 1px 4px rgba(0,0,0,.25) !important; }
+.item .info { padding: 10px 14px 12px; }
+.item details { display: block; margin-top: 8px; }
+.item details summary { display: none; }
+.item .pic, .item .info h3, .item .info p, .item .run { break-inside: avoid; break-after: avoid; }
+img { max-width: 100%; break-inside: avoid; }
+figure, .shot { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.callout { break-inside: avoid; }
+/* the closing Next / Where to go next section is small, so that it stays on the page of the text before it */
+article h2[id$='-next'], article h2[id$='-where-to-go-next'] { font-size: 1.15rem; margin: 22px 0 6px; padding-top: 0; }
+article h2[id$='-next']::before, article h2[id$='-where-to-go-next']::before { margin-bottom: 10px; }
+.code.keep { break-inside: avoid; }
+.code .bar { break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.stattable th { font-size: 8.5px !important; letter-spacing: 0 !important; word-break: normal !important; overflow-wrap: normal !important; text-align: center; }
+.stattable td { font-size: 17px; text-align: center; }
+/* nothing may be wider than the page: one wide element makes the browser shrink every page of the PDF */
+pre, pre code, #p-api td code, #p-api td { overflow-wrap: anywhere !important; word-break: break-word; }
+h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
+.apipart h1 { font-size: 22px; }
+.doc-contents li, .doc-contents a { overflow-wrap: anywhere; }
+#p-api td:last-child code { white-space: pre-wrap; }
+.apipart table { font-size: 10px; }
+.apipart table.api td:first-child, .apipart table.api th:first-child { width: 38mm; min-width: 38mm; }
+.apipart td code, .apipart th code, .apipart p code, .apipart summary code { background: none !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+.apipart td code { color: #2a2160; }
+.apipart tr, .apipart td, .apipart th { background: none !important; }
+.apipart .tablewrap { border: 0 !important; border-top: 1px solid #d9dcea !important; border-radius: 0 !important; box-shadow: none !important; }
+.apipart .chips { font-size: 9.5px; line-height: 1.35; }
+.apipart details.cls { margin: 0 0 6px; }
+.apipart details.cls > summary { font-size: 13px; font-weight: 700; margin: 12px 0 2px; border-top: 1px solid #d9dcea; padding-top: 6px; break-after: avoid; list-style: none; }
+.apipart h4 { margin: 8px 0 3px; font-size: 11px; break-after: avoid; }
+.apipart p { margin: 2px 0; font-size: 10.5px; }
+.cardtable td.cardname { width: 32%; font-weight: 600; }
+.cards { display: block !important; }
+.cards .card { display: block !important; margin: 2px 0; padding: 2px 0; box-shadow: none !important; border: 0 !important; background: none !important; }
+.hero .btns { display: none; }
+.pager, footer.site { display: none !important; }
+.plaincover { height: 296.5mm; box-sizing: border-box; padding: 90mm 24mm 0; color: #fff; background: linear-gradient(160deg,#0f0a30,#271a72 55%,#4a31b8); }
+.plaincover h1 { font-size: 46px; margin: 0 0 8px; color: #fff; border: 0; }
+.plaincover p { font-size: 20px; margin: 0 0 24px; color: #cfd3ff; }
+.plaincover small { font-size: 13px; color: #aab; }
+</style></head><body>
+<section class="cover"><div class="plaincover"><h1>ringdoc</h1><p>documentation for Ring packages</p><small>A documentation generator for Ring packages, written in Ring</small></div></section>
+<section class="doc-contents"><h1>Contents</h1><h2>Start</h2><ol><li><a href="#p-index">Overview</a></li><li><a href="#p-getting-started">Getting started</a></li></ol><h2>Guide</h2><ol><li><a href="#p-project-file">The project file</a></li><li><a href="#p-markdown">Writing pages</a></li><li><a href="#p-directives">Directives</a></li><li><a href="#p-pdf">The PDF</a></li><li><a href="#p-theming">Templates and styles</a></li></ol><h2>Reference</h2><ol><li><a href="#p-reference">Reference</a></li><li><a href="#p-tests">Tests and fidelity</a></li></ol></section>
+<main><section class="part" id="p-index"><article>
+
+<h2 id="p-index-what-it-is">What it is<a class="anchor" href="#p-index-what-it-is">#</a></h2>
+<p>ringdoc is written in plain Ring. It is the documentation tool of RingDotNet, made general: the project (name, pages, folders) is described in one Ring file, <code>docproject.ring</code>, and every package can have its own site.</p>
+<div class="tablewrap"><table><thead><tr><th>You write</th><th>ringdoc makes</th></tr></thead><tbody><tr><td>Markdown pages in <code>src/</code></td><td>HTML pages with a sidebar, a table of contents, previous/next links and syntax highlighting</td></tr><tr><td><code>{{output:demo.ring}}</code></td><td>the real output of the program, kept in a cache</td></tr><tr><td><code>{{reference:lib.ring}}</code></td><td>the functions, classes, attributes and methods with their comments</td></tr><tr><td>the pages and one command</td><td>a search index for the site, and one PDF of all the pages</td></tr></tbody></table></div>
+<h2 id="p-index-why">Why<a class="anchor" href="#p-index-why">#</a></h2>
+<ul><li>the examples in the pages are real files of the package, so they are run when the documentation is built;</li><li>the reference comes from the comments of the source, so it does not get old;</li><li>nothing but Ring is needed (and Chrome or Edge for the PDF).</li></ul>
+<h2 id="p-index-where-to-go-next">Where to go next<a class="anchor" href="#p-index-where-to-go-next">#</a></h2>
+<ul><li><a href="#p-getting-started">Getting started</a>: make a first site in two commands.</li><li><a href="#p-project-file">The project file</a>: every key of <code>docproject.ring</code>.</li><li><a href="#p-directives">Directives</a>: showing files, output and the reference.</li><li><a href="#p-reference">Reference</a>: the functions of ringdoc itself, made with ringdoc.</li></ul>
+<div class="pager"><span></span><a class="next" href="#p-getting-started"><small>Next</small>Getting started</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-getting-started"><article>
+<h1>Getting started</h1><p class="lead">Make a documentation project, build it, and open the site.</p>
+<h2 id="p-getting-started-make-a-project">Make a project<a class="anchor" href="#p-getting-started-make-a-project">#</a></h2>
+<p>In the folder of your package:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring new docs "My Package"</code></pre></div>
+<p>This makes <code>docs/docproject.ring</code> and two pages, <code>docs/src/index.md</code> and <code>docs/src/guide.md</code>.</p>
+<h2 id="p-getting-started-build">Build<a class="anchor" href="#p-getting-started-build">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd docs
+ring path/to/ringdoc/cli.ring build</code></pre></div>
+<p>The site is in <code>docs/docs/</code> by default (the <code>:output</code> key); open <code>index.html</code>. The first build runs the Ring programs shown by <code>{{output:}}</code>; later builds use the saved outputs. Use <code>--refresh</code> to run them again.</p>
+<h2 id="p-getting-started-the-commands">The commands<a class="anchor" href="#p-getting-started-the-commands">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>build [docproject.ring] [--refresh]</code></td><td>makes the HTML site and the search index</td></tr><tr><td><code>pdf [docproject.ring] [--html-only]</code></td><td>makes one PDF (the site is built first when needed)</td></tr><tr><td><code>new &lt;folder&gt; [name]</code></td><td>makes the files of a new project</td></tr><tr><td><code>help</code></td><td>lists the commands</td></tr></tbody></table></div>
+<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of <code>cli.ring</code>.</p>
+<h2 id="p-getting-started-a-complete-small-example">A complete small example<a class="anchor" href="#p-getting-started-a-complete-small-example">#</a></h2>
+<p><code>examples/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
+<span class="c">#</span>
+<span class="c">#     ring ../../cli.ring build</span>
+
+aDocProject = [
+	:name = <span class="s">"Hello"</span>,
+	:tagline = <span class="s">"an example"</span>,
+	:logo = <span class="s">"H"</span>,
+	:description = <span class="s">"A tiny Ring package that shows what ringdoc makes"</span>,
+	:footer = <span class="s">"Hello - an example of a documentation made with ringdoc."</span>,
+	:source = <span class="s">"src"</span>,
+	:output = <span class="s">"docs"</span>,
+	:pages = [
+		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
+	]
+]</code></pre></div>
+<div class="callout note"><span class="t">Note</span><p>Pages are listed in <code>:pages</code> as <code>[file, title, group]</code>. The groups, in the order of first use, are the sections of the sidebar.</p></div>
+<div class="pager"><a href="#p-index"><small>Previous</small>Overview</a><a class="next" href="#p-project-file"><small>Next</small>The project file</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-project-file"><article>
+<h1>The project file</h1><p class="lead">docproject.ring is a Ring file with one list, aDocProject.</p>
+<h2 id="p-project-file-the-keys">The keys<a class="anchor" href="#p-project-file-the-keys">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th><th>Default</th></tr></thead><tbody><tr><td><code>:name</code></td><td>the name of the project (title of every page, name of the PDF)</td><td></td></tr><tr><td><code>:tagline</code></td><td>a few words under the name</td><td></td></tr><tr><td><code>:logo</code></td><td>the letters in the logo box</td><td></td></tr><tr><td><code>:description</code></td><td>the sentence used as the description of the pages and on the cover</td><td></td></tr><tr><td><code>:footer</code></td><td>the text of the footer</td><td></td></tr><tr><td><code>:source</code></td><td>the folder of the Markdown pages, relative to the project file</td><td><code>src</code></td></tr><tr><td><code>:output</code></td><td>the folder of the site</td><td><code>docs</code></td></tr><tr><td><code>:root</code></td><td>the folder that the paths of the directives are relative to</td><td>the project folder</td></tr><tr><td><code>:template</code></td><td>your own <code>page.template</code></td><td>the template of ringdoc</td></tr><tr><td><code>:bin</code></td><td>a folder added to PATH when the programs of <code>{{output:}}</code> run</td><td></td></tr><tr><td><code>:hide</code></td><td>names of functions left out of <code>{{reference:}}</code> and <code>{{functions:}}</code></td><td></td></tr><tr><td><code>:pages</code></td><td>the list of the pages: <code>[file, title, group]</code></td><td></td></tr></tbody></table></div>
+<h2 id="p-project-file-the-pages">The pages<a class="anchor" href="#p-project-file-the-pages">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>:pages = [
+	[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+	[<span class="s">"guide"</span>,<span class="s">"Guide"</span>,<span class="s">"Start"</span>],
+	[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>]
+]</code></pre></div>
+<p><code>file</code> is the name of a Markdown file in <code>:source</code> without <code>.md</code>. The title is used in the sidebar (a <code>title:</code> line in the page can replace it for the heading). The order of the list is the order of the pages, and the previous/next links follow it.</p>
+<h2 id="p-project-file-this-project">This project<a class="anchor" href="#p-project-file-this-project">#</a></h2>
+<p>The file of the documentation you are reading:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The documentation of ringdoc, made with ringdoc:</span>
+<span class="c">#</span>
+<span class="c">#     ring ../cli.ring build        (in this folder)</span>
+<span class="c">#     ring ../cli.ring pdf</span>
+
+aDocProject = [
+	:name = <span class="s">"ringdoc"</span>,
+	:tagline = <span class="s">"documentation for Ring packages"</span>,
+	:logo = <span class="s">"rd"</span>,
+	:description = <span class="s">"A documentation generator for Ring packages, written in Ring"</span>,
+	:footer = <span class="s">"ringdoc - documentation made with ringdoc."</span>,
+	:source = <span class="s">"src"</span>,
+	:output = <span class="s">"site"</span>,
+	:root = <span class="s">".."</span>,
+	:hide = [ <span class="s">"main"</span>, <span class="s">"help"</span>, <span class="s">"build"</span>, <span class="s">"makePdf"</span>, <span class="s">"newProject"</span> ],
+	:pages = [
+		[<span class="s">"index"</span>,<span class="s">"Overview"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"getting-started"</span>,<span class="s">"Getting started"</span>,<span class="s">"Start"</span>],
+		[<span class="s">"project-file"</span>,<span class="s">"The project file"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"markdown"</span>,<span class="s">"Writing pages"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"directives"</span>,<span class="s">"Directives"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"pdf"</span>,<span class="s">"The PDF"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"theming"</span>,<span class="s">"Templates and styles"</span>,<span class="s">"Guide"</span>],
+		[<span class="s">"reference"</span>,<span class="s">"Reference"</span>,<span class="s">"Reference"</span>],
+		[<span class="s">"tests"</span>,<span class="s">"Tests and fidelity"</span>,<span class="s">"Reference"</span>]
+	]
+]</code></pre></div>
+<div class="pager"><a href="#p-getting-started"><small>Previous</small>Getting started</a><a class="next" href="#p-markdown"><small>Next</small>Writing pages</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-markdown"><article>
+<h1>Writing pages</h1><p class="lead">The Markdown that ringdoc understands.</p>
+<h2 id="p-markdown-the-head-of-a-page">The head of a page<a class="anchor" href="#p-markdown-the-head-of-a-page">#</a></h2>
+<p>A page may start with a block between <code>---</code> lines:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>---
+title: Guide
+lead: A first program.
+---</code></pre></div>
+<p><code>title</code> is the heading of the page and <code>lead</code> is the sentence under it.</p>
+<h2 id="p-markdown-what-is-supported">What is supported<a class="anchor" href="#p-markdown-what-is-supported">#</a></h2>
+<ul><li>headings <code>##</code> and <code>###</code> (each gets an anchor and goes into the table of contents on the right);</li><li>paragraphs, bold, italic, <code>inline code</code> and links;</li><li>bullet and numbered lists;</li><li>tables with a header row;</li><li>quotes and notes: <code>&gt; [!NOTE] text</code> (also <code>TIP</code> and <code>WARNING</code>);</li><li>fenced code blocks with a language: <code>ring</code>, <code>csharp</code>, <code>html</code>, or none.</li></ul>
+<h2 id="p-markdown-code-blocks">Code blocks<a class="anchor" href="#p-markdown-code-blocks">#</a></h2>
+<p>A fenced block with the language <code>ring</code> is highlighted:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">func</span> <span class="f">greet</span> cName
+	<span class="k">return</span> <span class="s">"Hello, "</span> + cName</code></pre></div>
+<h2 id="p-markdown-notes">Notes<a class="anchor" href="#p-markdown-notes">#</a></h2>
+<div class="callout note"><span class="t">Note</span><p>A note is a box with a title.</p></div>
+<div class="callout tip"><span class="t">Tip</span><p>A tip is a green box.</p></div>
+<div class="callout warn"><span class="t">Warning</span><p>A warning is a yellow box.</p></div>
+<h2 id="p-markdown-tables">Tables<a class="anchor" href="#p-markdown-tables">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Name</th><th>What</th></tr></thead><tbody><tr><td><code>a</code></td><td>the first</td></tr><tr><td><code>b</code></td><td>the second</td></tr></tbody></table></div>
+<h2 id="p-markdown-links">Links<a class="anchor" href="#p-markdown-links">#</a></h2>
+<p>A link to another page is <code>[Directives](directives.html)</code>, to a heading of a page is <code>directives.html#files</code>.</p>
+<div class="pager"><a href="#p-project-file"><small>Previous</small>The project file</a><a class="next" href="#p-directives"><small>Next</small>Directives</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-directives"><article>
+<h1>Directives</h1><p class="lead">A line with a directive in a page is replaced by a file, an output or a reference made from the package.</p>
+<h2 id="p-directives-files">Files<a class="anchor" href="#p-directives-files">#</a></h2>
+<p>The paths of the directives are relative to <code>:root</code> of the project. <code>{{file:}}</code> shows the file as it is in a code block, <code>{{source:}}</code> shows it in a block that starts folded.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:examples/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
+
+? greet(<span class="s">"Ring"</span>)
+oGreeter = <span class="k">new</span> <span class="t">Greeter</span>(<span class="s">"fr"</span>)
+? oGreeter.<span class="f">say</span>(<span class="s">"Ring"</span>)</code></pre></div>
+<h2 id="p-directives-output">Output<a class="anchor" href="#p-directives-output">#</a></h2>
+<p><code>{{output:demo.ring}}</code> runs the program and shows what it prints. The output is kept in <code>.ringdoc-cache</code> in the project folder; <code>build --refresh</code> runs it again. Arguments follow the path: <code>{{output:tool.ring --demo}}</code>.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:examples/hello/demo.ring}}</code></pre></div>
+<div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Hello, Ring!
+Bonjour, Ring!</code></pre></div>
+<h2 id="p-directives-functions">Functions<a class="anchor" href="#p-directives-functions">#</a></h2>
+<p><code>{{functions:file.ring}}</code> is a table of the functions and methods of a Ring file and the comment above each.</p>
+<h2 id="p-directives-reference">Reference<a class="anchor" href="#p-directives-reference">#</a></h2>
+<p><code>{{reference:a.ring b.ring}}</code> is the full reference of the files: a table of the functions, then a section for each class with its attributes and methods. <code>{{index:a.ring b.ring}}</code> is an alphabetical list of the names linked to them on the same page.</p>
+<p>A comment is the <code>#</code> or <code>//</code> lines just above a function, class or attribute; a blank line ends it. After the first <code>class</code> line every <code>func</code> is a method of the class, the order of Ring (statements, functions, classes). The members after <code>private</code> and the names in <code>:hide</code> are left out.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:examples/hello/hello.ring}}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-directives-fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="p-directives-fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="p-directives-class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-directives-m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="p-directives-m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-markdown"><small>Previous</small>Writing pages</a><a class="next" href="#p-pdf"><small>Next</small>The PDF</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-pdf"><article>
+<h1>The PDF</h1><p class="lead">One PDF of all the pages, with a cover, contents and bookmarks.</p>
+<h2 id="p-pdf-make-it">Make it<a class="anchor" href="#p-pdf-make-it">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/cli.ring pdf</code></pre></div>
+<p>The site is built first when its pages are missing. The files are <code>&lt;output&gt;/pdf/&lt;name&gt;-documentation.html</code> and <code>.pdf</code>. The PDF is printed by headless Chrome or Edge; without one, only the HTML page is made and it can be printed to PDF from any browser.</p>
+<h2 id="p-pdf-what-is-in-it">What is in it<a class="anchor" href="#p-pdf-what-is-in-it">#</a></h2>
+<ul><li>a cover, then the contents (the groups of <code>:pages</code>);</li><li>every page in the order of the project, each on a new page;</li><li>links between pages that go to the place inside the PDF, and bookmarks for the outline of the viewer;</li><li>the folded source blocks are open;</li><li>cards and rows of numbers become tables.</li></ul>
+<p>A link to something that is not a page of the project is shown as plain text.</p>
+<h2 id="p-pdf-the-cover">The cover<a class="anchor" href="#p-pdf-the-cover">#</a></h2>
+<p>The default cover is a plain page with the name, the tagline and the description. A file <code>cover.svg</code> in the project folder replaces it: <code>@NAME@</code> and <code>@TAGLINE@</code> in the file are replaced by the name and the tagline.</p>
+<div class="callout tip"><span class="t">Tip</span><p><code>pdf --html-only</code> makes just the HTML page, useful to look at the print layout in a browser.</p></div>
+<div class="pager"><a href="#p-directives"><small>Previous</small>Directives</a><a class="next" href="#p-theming"><small>Next</small>Templates and styles</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-theming"><article>
+<h1>Templates and styles</h1><p class="lead">Change how the site and the PDF look.</p>
+<h2 id="p-theming-the-page-template">The page template<a class="anchor" href="#p-theming-the-page-template">#</a></h2>
+<p>The template of the pages is <code>templates/page.template</code>. A project may have its own <code>page.template</code> and name it in <code>:template</code>. The values are written as <code>%(name)s</code>:</p>
+<div class="tablewrap"><table><thead><tr><th>Value</th><th>Is</th></tr></thead><tbody><tr><td><code>title</code>, <code>lead</code></td><td>the title and the sentence of the page</td></tr><tr><td><code>sitename</code>, <code>tagline</code>, <code>logo</code>, <code>footer</code></td><td>the keys of the project</td></tr><tr><td><code>sidebar</code></td><td>the navigation</td></tr><tr><td><code>tocaside</code></td><td>the table of contents of the page</td></tr><tr><td><code>body</code></td><td>the content</td></tr><tr><td><code>prev</code>, <code>next</code></td><td>the links to the neighbours</td></tr><tr><td><code>root</code>, <code>head</code></td><td>the path to the root and extra items for the head of the page</td></tr></tbody></table></div>
+<h2 id="p-theming-styles-and-script">Styles and script<a class="anchor" href="#p-theming-styles-and-script">#</a></h2>
+<p><code>assets/style.css</code> and <code>assets/site.js</code> are copied to the site. Files of the same names in the folder <code>assets/</code> of the project are used in their place, so a project can change the colours or add behaviour.</p>
+<h2 id="p-theming-the-pdf">The PDF<a class="anchor" href="#p-theming-the-pdf">#</a></h2>
+<p><code>assets/pdf.css</code> is the print style. The <code>assets/pdf.css</code> of a project is added after it, and a <code>pdfdoc.template</code> in the project replaces the document of the PDF (<code>%(css)s</code>, <code>%(cover)s</code>, <code>%(toc)s</code>, <code>%(parts)s</code>).</p>
+<div class="pager"><a href="#p-pdf"><small>Previous</small>The PDF</a><a class="next" href="#p-reference"><small>Next</small>Reference</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-reference"><article>
+<h1>Reference</h1><p class="lead">The functions of ringdoc, made from its source with the reference directive.</p>
+<h2 id="p-reference-names">Names<a class="anchor" href="#p-reference-names">#</a></h2>
+<p class="refindex"><a href="#p-reference-fn-articleOf"><code>articleOf</code></a> &middot; <a href="#p-reference-fn-cardsTable"><code>cardsTable</code></a> &middot; <a href="#p-reference-fn-cardTables"><code>cardTables</code></a> &middot; <a href="#p-reference-fn-collapseSpace"><code>collapseSpace</code></a> &middot; <a href="#p-reference-fn-directiveHtml"><code>directiveHtml</code></a> &middot; <a href="#p-reference-fn-docsFolder"><code>docsFolder</code></a> &middot; <a href="#p-reference-fn-dpBuild"><code>dpBuild</code></a> &middot; <a href="#p-reference-fn-dpCopyAssets"><code>dpCopyAssets</code></a> &middot; <a href="#p-reference-fn-dpGet"><code>dpGet</code></a> &middot; <a href="#p-reference-fn-dpLoadProject"><code>dpLoadProject</code></a> &middot; <a href="#p-reference-fn-dpPackageFolder"><code>dpPackageFolder</code></a> &middot; <a href="#p-reference-fn-dpPdf"><code>dpPdf</code></a> &middot; <a href="#p-reference-fn-dpSearchEntries"><code>dpSearchEntries</code></a> &middot; <a href="#p-reference-fn-dpTemplate"><code>dpTemplate</code></a> &middot; <a href="#p-reference-fn-dropMarkedLinks"><code>dropMarkedLinks</code></a> &middot; <a href="#p-reference-fn-dropPrefixes"><code>dropPrefixes</code></a> &middot; <a href="#p-reference-fn-funcLine"><code>funcLine</code></a> &middot; <a href="#p-reference-fn-functionsTable"><code>functionsTable</code></a> &middot; <a href="#p-reference-fn-hasOpenWord"><code>hasOpenWord</code></a> &middot; <a href="#p-reference-fn-hereFolder"><code>hereFolder</code></a> &middot; <a href="#p-reference-fn-indexHtml"><code>indexHtml</code></a> &middot; <a href="#p-reference-fn-isSelfTestOutput"><code>isSelfTestOutput</code></a> &middot; <a href="#p-reference-fn-linkText"><code>linkText</code></a> &middot; <a href="#p-reference-fn-metaGet"><code>metaGet</code></a> &middot; <a href="#p-reference-fn-openDetails"><code>openDetails</code></a> &middot; <a href="#p-reference-fn-pageHtml"><code>pageHtml</code></a> &middot; <a href="#p-reference-fn-parseFront"><code>parseFront</code></a> &middot; <a href="#p-reference-fn-pdfCover"><code>pdfCover</code></a> &middot; <a href="#p-reference-fn-plainText"><code>plainText</code></a> &middot; <a href="#p-reference-fn-prefixIds"><code>prefixIds</code></a> &middot; <a href="#p-reference-fn-refClassHtml"><code>refClassHtml</code></a> &middot; <a href="#p-reference-fn-refComment"><code>refComment</code></a> &middot; <a href="#p-reference-fn-referenceHtml"><code>referenceHtml</code></a> &middot; <a href="#p-reference-fn-refFuncLine"><code>refFuncLine</code></a> &middot; <a href="#p-reference-fn-refId"><code>refId</code></a> &middot; <a href="#p-reference-fn-refIsName"><code>refIsName</code></a> &middot; <a href="#p-reference-fn-refItems"><code>refItems</code></a> &middot; <a href="#p-reference-fn-refParse"><code>refParse</code></a> &middot; <a href="#p-reference-fn-refSignature"><code>refSignature</code></a> &middot; <a href="#p-reference-fn-removeSpanTags"><code>removeSpanTags</code></a> &middot; <a href="#p-reference-fn-rewriteBody"><code>rewriteBody</code></a> &middot; <a href="#p-reference-fn-rewriteLinks"><code>rewriteLinks</code></a> &middot; <a href="#p-reference-fn-rootFolder"><code>rootFolder</code></a> &middot; <a href="#p-reference-fn-runRing"><code>runRing</code></a> &middot; <a href="#p-reference-fn-sidebarHtml"><code>sidebarHtml</code></a> &middot; <a href="#p-reference-fn-sourceLanguage"><code>sourceLanguage</code></a> &middot; <a href="#p-reference-fn-statTables"><code>statTables</code></a> &middot; <a href="#p-reference-fn-wordAfterKeyword"><code>wordAfterKeyword</code></a> &middot; <a href="#p-reference-fn-words"><code>words</code></a></p>
+<h2 id="p-reference-the-site">The site<a class="anchor" href="#p-reference-the-site">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-reference-fn-hereFolder"><td><code>hereFolder()</code></td><td>The folder of the project (where docproject.ring is)</td></tr><tr id="p-reference-fn-docsFolder"><td><code>docsFolder()</code></td><td>The folder of the HTML files</td></tr><tr id="p-reference-fn-rootFolder"><td><code>rootFolder()</code></td><td>The folder that the paths of the directives are relative to</td></tr><tr id="p-reference-fn-dpGet"><td><code>dpGet(cKey,xDefault)</code></td><td>The value of a key of a project list ([ :name = "x", ... ]), or a default</td></tr><tr id="p-reference-fn-metaGet"><td><code>metaGet(aMeta,cKey,cDefault)</code></td><td></td></tr><tr id="p-reference-fn-parseFront"><td><code>parseFront(cText)</code></td><td>[the front matter as a list of [key, value], the text after it]</td></tr><tr id="p-reference-fn-plainText"><td><code>plainText(cText)</code></td><td>the text of a part of a page without the markup (for the search)</td></tr><tr id="p-reference-fn-removeSpanTags"><td><code>removeSpanTags(cText)</code></td><td>&lt;/?span[^&gt;]<em>&gt;  removed (the [^&gt;]</em> goes over any &lt; until the first &gt;)</td></tr><tr id="p-reference-fn-collapseSpace"><td><code>collapseSpace(cText)</code></td><td>\s+ turned into one space, and the text stripped</td></tr><tr id="p-reference-fn-sourceLanguage"><td><code>sourceLanguage(cRel)</code></td><td></td></tr><tr id="p-reference-fn-words"><td><code>words(cText)</code></td><td>the words of a text (split() of Python: white space separates)</td></tr><tr id="p-reference-fn-isSelfTestOutput"><td><code>isSelfTestOutput(cText)</code></td><td>SELFTEST OK (n checks)</td></tr><tr id="p-reference-fn-functionsTable"><td><code>functionsTable(cRel)</code></td><td>A table of the functions and class methods of a Ring file with the comment above each one</td></tr><tr id="p-reference-fn-wordAfterKeyword"><td><code>wordAfterKeyword(cLine,cKeyword,nTabs)</code></td><td>^keyword\s+(\w+) with the keyword in any case (the line starts with it): the word, or ""</td></tr><tr id="p-reference-fn-funcLine"><td><code>funcLine(cLine)</code></td><td>^(\t?)func\s+(\w+)\s*(.*)$ : [name, the rest, true for a function at the left margin] or []</td></tr><tr id="p-reference-fn-dropPrefixes"><td><code>dropPrefixes(cText)</code></td><td>(dn|db|wb|ui|wpf)_ removed: the prefix of the names of the parameters and variables that the library keeps to itself (dn_cResponse is shown as cResponse)</td></tr><tr id="p-reference-fn-sidebarHtml"><td><code>sidebarHtml(cCurrent,cRoot)</code></td><td></td></tr><tr id="p-reference-fn-pageHtml"><td><code>pageHtml(cName,cTitle,cLead,cBody,cCurrent,cRoot,lToc,cHeading)</code></td><td></td></tr><tr id="p-reference-fn-directiveHtml"><td><code>directiveHtml(cCmd)</code></td><td>The HTML of a {{directive}} line</td></tr><tr id="p-reference-fn-runRing"><td><code>runRing(cRel,aArgs)</code></td><td>The output of a Ring program of the project: it is kept in the cache folder of the project (--refresh runs the program again)</td></tr><tr id="p-reference-fn-dpLoadProject"><td><code>dpLoadProject(cFile)</code></td><td>Load a project file: the file sets the list aDocProject</td></tr><tr id="p-reference-fn-dpPackageFolder"><td><code>dpPackageFolder()</code></td><td>The folder of the files of the package: its templates and assets (cRingDocHome is set by ringdoc.ring, which loads this file)</td></tr><tr id="p-reference-fn-dpTemplate"><td><code>dpTemplate()</code></td><td>The template of the pages: the one of the project, or the one of the package</td></tr><tr id="p-reference-fn-dpCopyAssets"><td><code>dpCopyAssets()</code></td><td>The files of the site that are the same for every project (style and script): copied to the output folder, unless the project has files of its own</td></tr><tr id="p-reference-fn-dpBuild"><td><code>dpBuild(cProjectFile,lRefresh)</code></td><td>Build the site of a project file. Returns [the number of pages, the number of search entries]</td></tr><tr id="p-reference-fn-dpSearchEntries"><td><code>dpSearchEntries(cName,cTitle,cBody)</code></td><td>The search entries of a page: one for each section (a part that starts with a heading of the second level)</td></tr></tbody></table></div>
+<h2 id="p-reference-the-pdf">The PDF<a class="anchor" href="#p-reference-the-pdf">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-reference-fn-dpPdf"><td><code>dpPdf(cProjectFile,lHtmlOnly)</code></td><td>Makes &lt;output&gt;/pdf/&lt;name&gt;-documentation.html and .pdf. The site is built first when its pages are missing. Returns the path of the PDF, or "" when there is no browser (the HTML page is still made).</td></tr><tr id="p-reference-fn-pdfCover"><td><code>pdfCover(cHere,cName)</code></td><td>the cover: the project's cover.svg (the text @NAME@ and @TAGLINE@ are replaced), or a plain one made from the name and the tagline</td></tr><tr id="p-reference-fn-articleOf"><td><code>articleOf(cDocs,cName)</code></td><td>the part of a page between &lt;article&gt; and &lt;/article&gt;</td></tr><tr id="p-reference-fn-rewriteBody"><td><code>rewriteBody(cBody,cName,aKnown)</code></td><td>ids get the page name in front, links to other pages become links inside the document</td></tr><tr id="p-reference-fn-prefixIds"><td><code>prefixIds(cBody,cName)</code></td><td>\sid="([^"]+)"  -&gt;  ' id="p-reference-p-&lt;page&gt;-\1"'</td></tr><tr id="p-reference-fn-cardTables"><td><code>cardTables(cBody)</code></td><td>a list of cards (icon, title, text) is one table in print: the title (a link) and the text in a row</td></tr><tr id="p-reference-fn-cardsTable"><td><code>cardsTable(cCards)</code></td><td>the table of a list of cards, or "" when a card has no title (the list stays as it is)</td></tr><tr id="p-reference-fn-statTables"><td><code>statTables(cBody)</code></td><td>the row of numbers (a number and its label in a box) is one table in print</td></tr><tr id="p-reference-fn-rewriteLinks"><td><code>rewriteLinks(cBody,cName,aKnown)</code></td><td>data-nolink="1" of a link: a link to another page of the PDF goes to the place inside the document</td></tr><tr id="p-reference-fn-linkText"><td><code>linkText(cHref,cName,aKnown)</code></td><td>the href of a link in the PDF: a page of the project becomes #p-&lt;page&gt;, an outside address stays, anything else is marked to lose its link</td></tr><tr id="p-reference-fn-dropMarkedLinks"><td><code>dropMarkedLinks(cBody)</code></td><td>&lt;a data-nolink="1"...&gt;text&lt;/a&gt;  -&gt;  text</td></tr><tr id="p-reference-fn-openDetails"><td><code>openDetails(cBody)</code></td><td>&lt;details ...&gt;  -&gt;  &lt;details open ...&gt;  (when the tag has no open)</td></tr><tr id="p-reference-fn-hasOpenWord"><td><code>hasOpenWord(cTag)</code></td><td>is there the word open in the text (\bopen\b)?</td></tr></tbody></table></div>
+<h2 id="p-reference-the-reference-of-the-source">The reference of the source<a class="anchor" href="#p-reference-the-reference-of-the-source">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-reference-fn-refParse"><td><code>refParse(cText)</code></td><td>The items of the source of a file: [kind, name, class, text, comment, from] kind "func":   text is the parameters kind "class":  text is the name of the parent class ("" when there is none) kind "method": class is the class, text is the parameters kind "attr":   class is the class, text is the value</td></tr><tr id="p-reference-fn-refIsName"><td><code>refIsName(cText)</code></td><td>is the text a name (letters, digits, _) that starts with a letter or _?</td></tr><tr id="p-reference-fn-refFuncLine"><td><code>refFuncLine(cLine)</code></td><td>[name, parameters] of a line func name params (any indentation), or []</td></tr><tr id="p-reference-fn-refSignature"><td><code>refSignature(cName,cArgs)</code></td><td>the text of the parameters as a call: "a, b" becomes "(a, b)"</td></tr><tr id="p-reference-fn-refItems"><td><code>refItems(cPaths)</code></td><td>the items of the files of the directive (the paths are separated by spaces)</td></tr><tr id="p-reference-fn-refId"><td><code>refId(cKind,cName,cClass)</code></td><td>the id of an entry on the page: class-&lt;name&gt;, fn-&lt;name&gt; or m-&lt;class&gt;-&lt;name&gt;</td></tr><tr id="p-reference-fn-refComment"><td><code>refComment(cText)</code></td><td>a comment as HTML (inline Markdown), or "" when there is none</td></tr><tr id="p-reference-fn-referenceHtml"><td><code>referenceHtml(cPaths)</code></td><td>{{reference:files}}</td></tr><tr id="p-reference-fn-refClassHtml"><td><code>refClassHtml(aClass,aItems)</code></td><td>the section of a class: the parent, the comment, the table of attributes and the table of methods</td></tr><tr id="p-reference-fn-indexHtml"><td><code>indexHtml(cPaths)</code></td><td>{{index:files}}</td></tr></tbody></table></div>
+<div class="pager"><a href="#p-theming"><small>Previous</small>Templates and styles</a><a class="next" href="#p-tests"><small>Next</small>Tests and fidelity</a></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section><section class="part" id="p-tests"><article>
+<h1>Tests and fidelity</h1><p class="lead">How ringdoc is checked.</p>
+<h2 id="p-tests-the-test">The test<a class="anchor" href="#p-tests-the-test">#</a></h2>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring tests/run.ring</code></pre></div>
+<p>builds <code>examples/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
+<h2 id="p-tests-same-pages-as-ringdotnet">Same pages as RingDotNet<a class="anchor" href="#p-tests-same-pages-as-ringdotnet">#</a></h2>
+<p>ringdoc was made from the tools of the RingDotNet documentation. Building the 193 Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.</p>
+<div class="pager"><a href="#p-reference"><small>Previous</small>Reference</a><span></span></div>
+<footer class="site">ringdoc - documentation made with ringdoc.</footer>
+</article></section></main>
+<script>/* a short code block stays on one page; a long one may be split */
+document.querySelectorAll('.code').forEach(function (c) { if (c.offsetHeight < 480) { c.classList.add('keep'); } });</script></body></html>
