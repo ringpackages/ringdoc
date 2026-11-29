@@ -1,22 +1,20 @@
 # Tests of ringdoc: builds the example project and checks the pages
 #
-#     ring tests/run.ring
+#     ring samples/ringdoc/tests/run.ring
 
-cTestFile = filename()
-cHome = left(cTestFile, len(cTestFile) - len("tests/run.ring"))
-if cHome = "" cHome = "./" ok
+cTestFile = substr(filename(), "\\", "/")
+if not (substr(cTestFile, ":") > 0 or left(cTestFile, 1) = "/")
+	cTestFile = substr(currentdir(), "\\", "/") + "/" + cTestFile
+ok
+cTestFolder = left(cTestFile, len(cTestFile) - len("run.ring"))
 nFailed = 0
 nCount = 0
 
-cExample = cHome + "examples/hello/"
+# the example project, and ringdoc.ring of the package (tools/ringdoc)
+cExample = cTestFolder + "../hello/"
 cDocs = cExample + "docs/"
+cCli = cTestFolder + "../../../tools/ringdoc/ringdoc.ring"
 cDir = currentdir()
-cCli = cHome + "ringdoc.ring"
-if left(cHome, 2) = "./" or not (substr(cHome, ":") > 0 or left(cHome, 1) = "/")
-	cCli = cDir + "/" + cCli
-	cExample = cDir + "/" + cExample
-	cDocs = cExample + "docs/"
-ok
 chdir(cExample)
 system("ring " + '"' + cCli + '"' + " build --refresh")
 system("ring " + '"' + cCli + '"' + " pdf")

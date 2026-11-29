@@ -522,10 +522,15 @@ func dpRingExe
 	if ringdocUnderRing()
 		return exefilename()
 	ok
+	cRing = exefolder() + "ring"
 	if isWindows()
-		return exefolder() + "ring.exe"
+		cRing += ".exe"
 	ok
-	return exefolder() + "ring"
+	if fexists(cRing)
+		return cRing
+	ok
+	# ringdoc.exe outside a Ring folder (the package folder): the ring of the PATH
+	return "ring"
 
 # The folder of the files of the package: its templates and assets (cRingDocHome is set by ringdoclib.ring, which loads this file)
 func dpPackageFolder

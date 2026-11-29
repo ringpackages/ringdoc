@@ -6,10 +6,10 @@ lead: How ringdoc is checked.
 ## The test
 
 ```
-ring tests/run.ring
+ring samples/ringdoc/tests/run.ring
 ```
 
-builds `examples/hello` (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.
+builds `samples/ringdoc/hello` (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.
 
 ## Same pages as RingDotNet
 

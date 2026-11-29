@@ -8,20 +8,20 @@ lead: A line with a directive in a page is replaced by a file, an output or a re
 The paths of the directives are relative to `:root` of the project. `{{file:}}` shows the file as it is in a code block, `{{source:}}` shows it in a block that starts folded.
 
 ```
-{{file:examples/hello/demo.ring}}
+{{file:samples/ringdoc/hello/demo.ring}}
 ```
 
-{{file:examples/hello/demo.ring}}
+{{file:samples/ringdoc/hello/demo.ring}}
 
 ## Output
 
 `{{output:demo.ring}}` runs the program and shows what it prints. The output is kept in `.ringdoc-cache` in the project folder; `build --refresh` runs it again. Arguments follow the path: `{{output:tool.ring --demo}}`.
 
 ```
-{{output:examples/hello/demo.ring}}
+{{output:samples/ringdoc/hello/demo.ring}}
 ```
 
-{{output:examples/hello/demo.ring}}
+{{output:samples/ringdoc/hello/demo.ring}}
 
 ## Functions
 
@@ -34,7 +34,7 @@ The paths of the directives are relative to `:root` of the project. `{{file:}}` 
 A comment is the `#` or `//` lines just above a function, class or attribute; a blank line ends it. After the first `class` line every `func` is a method of the class, the order of Ring (statements, functions, classes). The members after `private` and the names in `:hide` are left out.
 
 ```
-{{reference:examples/hello/hello.ring}}
+{{reference:samples/ringdoc/hello/hello.ring}}
 ```
 
-{{reference:examples/hello/hello.ring}}
+{{reference:samples/ringdoc/hello/hello.ring}}

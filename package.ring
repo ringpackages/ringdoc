@@ -21,49 +21,85 @@ aPackageInfo = [
 		]
 	],
 	:files = 	[
-		"ringdoc.ring",
-		"ringdoclib.ring",
-		"setup.ring",
-		"uninstall.ring",
 		"README.md",
-		"lib/util.ring",
-		"lib/markdown.ring",
-		"lib/site.ring",
-		"lib/pdf.ring",
-		"lib/reference.ring",
-		"lib/gallery.ring",
-		"lib/shoot.ring",
-		"templates/page.template",
-		"templates/pdfdoc.template",
-		"assets/style.css",
-		"assets/site.js",
-		"assets/pdf.css",
-		"examples/hello/docproject.ring",
-		"examples/hello/hello.ring",
-		"examples/hello/demo.ring",
-		"examples/hello/src/index.md",
-		"examples/hello/src/guide.md",
-		"examples/hello/src/reference.md",
-		"examples/hello/src/samples.md",
-		"examples/hello/samples/01_hello.ring",
-		"examples/hello/samples/02_greeter.ring",
-		"tests/run.ring",
 		"docs/docproject.ring",
-		"docs/src/index.md",
-		"docs/src/getting-started.md",
-		"docs/src/project-file.md",
-		"docs/src/markdown.md",
 		"docs/src/directives.md",
 		"docs/src/galleries.md",
+		"docs/src/getting-started.md",
+		"docs/src/index.md",
+		"docs/src/markdown.md",
 		"docs/src/pdf.md",
-		"docs/src/theming.md",
+		"docs/src/project-file.md",
 		"docs/src/reference.md",
-		"docs/src/tests.md"
+		"docs/src/tests.md",
+		"docs/src/theming.md",
+		"package.ring",
+		"setup.ring",
+		"uninstall.ring"
 	],
-	:ringfolderfiles = 	[
+	:windowsfiles = 	[
+		"bin/ringdoc.exe"
+	],
+	:linuxfiles = 	[
 
 	],
-	:run = "ring ringdoc.ring help",
+	:ubuntufiles = 	[
+
+	],
+	:fedorafiles = 	[
+
+	],
+	:freebsdfiles = 	[
+
+	],
+	:macosfiles = 	[
+
+	],
+	:ringfolderfiles = 	[
+		"samples/ringdoc/hello/demo.ring",
+		"samples/ringdoc/hello/docproject.ring",
+		"samples/ringdoc/hello/hello.ring",
+		"samples/ringdoc/hello/samples/01_hello.ring",
+		"samples/ringdoc/hello/samples/02_greeter.ring",
+		"samples/ringdoc/hello/src/guide.md",
+		"samples/ringdoc/hello/src/index.md",
+		"samples/ringdoc/hello/src/reference.md",
+		"samples/ringdoc/hello/src/samples.md",
+		"samples/ringdoc/tests/run.ring",
+		"tools/ringdoc/assets/pdf.css",
+		"tools/ringdoc/assets/site.js",
+		"tools/ringdoc/assets/style.css",
+		"tools/ringdoc/lib/gallery.ring",
+		"tools/ringdoc/lib/markdown.ring",
+		"tools/ringdoc/lib/pdf.ring",
+		"tools/ringdoc/lib/reference.ring",
+		"tools/ringdoc/lib/shoot.ring",
+		"tools/ringdoc/lib/site.ring",
+		"tools/ringdoc/lib/util.ring",
+		"tools/ringdoc/ringdoc.ring",
+		"tools/ringdoc/ringdoclib.ring",
+		"tools/ringdoc/templates/page.template",
+		"tools/ringdoc/templates/pdfdoc.template"
+	],
+	:windowsringfolderfiles = 	[
+		"bin/ringdoc.exe"
+	],
+	:linuxringfolderfiles = 	[
+
+	],
+	:ubunturingfolderfiles = 	[
+
+	],
+	:fedoraringfolderfiles = 	[
+
+	],
+	:freebsdringfolderfiles = 	[
+
+	],
+	:macosringfolderfiles = 	[
+
+	],
+	:run = "ring tools/ringdoc/ringdoc.ring help",
 	:setup = "ring setup.ring",
 	:remove = "ring uninstall.ring"
 ]

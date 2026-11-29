@@ -1,4 +1,4 @@
-# Removes what setup.ring installed: ring/tools/ringdoc and ringdoc.exe (or the launcher) in ring/bin
+# Removes ringdoc from the Ring folder: tools/ringdoc, samples/ringdoc, and the program (or the launcher) in bin
 # ring uninstall.ring <ring folder> removes it from another Ring folder.
 
 load "stdlibcore.ring"
@@ -12,14 +12,16 @@ func main
 	ok
 	cRing = substr(cRing,"\","/")
 	? "Removing ringdoc from " + cRing
-	cTools = cRing + "tools/ringdoc"
-	if direxists(cTools)
-		if isWindows()
-			systemSilent('rmdir /S /Q "' + substr(cTools,"/","\") + '"')
-		else
-			systemSilent("rm -rf '" + cTools + "'")
+	aFolders = ["tools/ringdoc","samples/ringdoc"]
+	for cFolder in aFolders
+		if direxists(cRing + cFolder)
+			if isWindows()
+				systemSilent('rmdir /S /Q "' + substr(cRing + cFolder,"/","\") + '"')
+			else
+				systemSilent("rm -rf '" + cRing + cFolder + "'")
+			ok
 		ok
-	ok
+	next
 	remove(cRing + "bin/ringdoc.exe")
 	remove(cRing + "bin/ringdoc.bat")
 	remove(cRing + "bin/ringdoc")

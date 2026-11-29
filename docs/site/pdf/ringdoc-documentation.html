@@ -88,24 +88,24 @@ h1, h2, h3, h4 { overflow-wrap: anywhere; word-break: break-word; }
 </article></section><section class="part" id="p-getting-started"><article>
 <h1>Getting started</h1><p class="lead">Make a documentation project, build it, and open the site.</p>
 <h2 id="p-getting-started-install">Install<a class="anchor" href="#p-getting-started-install">#</a></h2>
-<p><code>ringpm install ringdoc</code> puts the files in <code>ring/tools/ringdoc</code> and <code>ringdoc.exe</code>, made with Ring2EXE, in <code>ring/bin</code> (a small launcher takes its place when there is no C compiler); then <code>ringdoc build</code> works from any folder. Without installing, use <code>ring path/to/ringdoc/ringdoc.ring build</code>.</p>
-<p>The program finds its own files from its place: a <code>ringdoc.exe</code> (made with Ring2EXE) in <code>ring/bin</code> uses <code>ring/tools/ringdoc</code>, and <code>ring ringdoc.ring</code> uses the folder of the script. The Ring interpreter for the programs of <code>{{output:}}</code> is <code>ring/bin/ring</code> next to a <code>ringdoc.exe</code>, the running interpreter otherwise, or <code>:ringexe</code> of the project.</p>
+<p><code>ringpm install ringdoc</code> copies the package into the Ring folder: the program <code>ringdoc.exe</code> (made with Ring2EXE) goes to <code>ring/bin</code>, and its files to <code>ring/tools/ringdoc</code>. Then <code>ringdoc build</code> works from any folder.</p>
+<p>The program finds its own files from its place: <code>ringdoc.exe</code> in <code>ring/bin</code> uses <code>ring/tools/ringdoc</code>, and <code>ring tools/ringdoc/ringdoc.ring</code> (from the source folder) uses the folder of the script. The Ring interpreter for the programs of <code>{{output:}}</code> is <code>ring/bin/ring</code> next to a <code>ringdoc.exe</code>, the running interpreter otherwise, or <code>:ringexe</code> of the project.</p>
 <h2 id="p-getting-started-make-a-project">Make a project<a class="anchor" href="#p-getting-started-make-a-project">#</a></h2>
 <p>In the folder of your package:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring new docs "My Package"</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc new docs "My Package"</code></pre></div>
 <p>This makes <code>docs/docproject.ring</code> and two pages, <code>docs/src/index.md</code> and <code>docs/src/guide.md</code>.</p>
 <h2 id="p-getting-started-build">Build<a class="anchor" href="#p-getting-started-build">#</a></h2>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>cd docs
-ring path/to/ringdoc/ringdoc.ring build</code></pre></div>
+ringdoc build</code></pre></div>
 <p>The site is in <code>docs/docs/</code> by default (the <code>:output</code> key); open <code>index.html</code>. The first build runs the Ring programs shown by <code>{{output:}}</code>; later builds use the saved outputs. Use <code>--refresh</code> to run them again.</p>
 <h2 id="p-getting-started-the-commands">The commands<a class="anchor" href="#p-getting-started-the-commands">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>build [docproject.ring] [--refresh]</code></td><td>makes the HTML site and the search index</td></tr><tr><td><code>pdf [docproject.ring] [--html-only]</code></td><td>makes one PDF (the site is built first when needed)</td></tr><tr><td><code>new &lt;folder&gt; [name]</code></td><td>makes the files of a new project</td></tr><tr><td><code>help</code></td><td>lists the commands</td></tr></tbody></table></div>
-<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from the place of <code>ringdoc.ring</code>.</p>
+<p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from its place.</p>
 <h2 id="p-getting-started-a-complete-small-example">A complete small example<a class="anchor" href="#p-getting-started-a-complete-small-example">#</a></h2>
-<p><code>examples/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
+<p><code>samples/ringdoc/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/ringdoc/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
 <span class="c">#</span>
-<span class="c">#     ring ../../ringdoc.ring build</span>
+<span class="c">#     ringdoc build</span>
 
 aDocProject = [
 	:name = <span class="s">"Hello"</span>,
@@ -143,8 +143,8 @@ aDocProject = [
 <p>The file of the documentation you are reading:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>docs/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The documentation of ringdoc, made with ringdoc:</span>
 <span class="c">#</span>
-<span class="c">#     ring ../ringdoc.ring build        (in this folder)</span>
-<span class="c">#     ring ../ringdoc.ring pdf</span>
+<span class="c">#     ringdoc build        (in this folder)</span>
+<span class="c">#     ringdoc pdf</span>
 
 aDocProject = [
 	:name = <span class="s">"ringdoc"</span>,
@@ -200,15 +200,15 @@ lead: A first program.
 <h1>Directives</h1><p class="lead">A line with a directive in a page is replaced by a file, an output or a reference made from the package.</p>
 <h2 id="p-directives-files">Files<a class="anchor" href="#p-directives-files">#</a></h2>
 <p>The paths of the directives are relative to <code>:root</code> of the project. <code>{{file:}}</code> shows the file as it is in a code block, <code>{{source:}}</code> shows it in a block that starts folded.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:examples/hello/demo.ring}}</code></pre></div>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>examples/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:samples/ringdoc/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/ringdoc/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
 
 ? greet(<span class="s">"Ring"</span>)
 oGreeter = <span class="k">new</span> <span class="t">Greeter</span>(<span class="s">"fr"</span>)
 ? oGreeter.<span class="f">say</span>(<span class="s">"Ring"</span>)</code></pre></div>
 <h2 id="p-directives-output">Output<a class="anchor" href="#p-directives-output">#</a></h2>
 <p><code>{{output:demo.ring}}</code> runs the program and shows what it prints. The output is kept in <code>.ringdoc-cache</code> in the project folder; <code>build --refresh</code> runs it again. Arguments follow the path: <code>{{output:tool.ring --demo}}</code>.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:examples/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:samples/ringdoc/hello/demo.ring}}</code></pre></div>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Hello, Ring!
 Bonjour, Ring!</code></pre></div>
 <h2 id="p-directives-functions">Functions<a class="anchor" href="#p-directives-functions">#</a></h2>
@@ -216,7 +216,7 @@ Bonjour, Ring!</code></pre></div>
 <h2 id="p-directives-reference">Reference<a class="anchor" href="#p-directives-reference">#</a></h2>
 <p><code>{{reference:a.ring b.ring}}</code> is the full reference of the files: a table of the functions, then a section for each class with its attributes and methods. <code>{{index:a.ring b.ring}}</code> is an alphabetical list of the names linked to them on the same page.</p>
 <p>A comment is the <code>#</code> or <code>//</code> lines just above a function, class or attribute; a blank line ends it. After the first <code>class</code> line every <code>func</code> is a method of the class, the order of Ring (statements, functions, classes). The members after <code>private</code> and the names in <code>:hide</code> are left out.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:examples/hello/hello.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:samples/ringdoc/hello/hello.ring}}</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-directives-fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="p-directives-fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="p-directives-class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-directives-m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="p-directives-m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
 <div class="pager"><a href="#p-markdown"><small>Previous</small>Writing pages</a><a class="next" href="#p-galleries"><small>Next</small>Galleries and screenshots</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
@@ -233,7 +233,7 @@ Bonjour, Ring!</code></pre></div>
 <h2 id="p-galleries-the-keys-of-a-gallery">The keys of a gallery<a class="anchor" href="#p-galleries-the-keys-of-a-gallery">#</a></h2>
 <div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:name</code></td><td>the name used by <code>{{gallery:name}}</code></td></tr><tr><td><code>:folder</code></td><td>the folder of the programs, relative to <code>:root</code></td></tr><tr><td><code>:layout</code></td><td><code>"files"</code> (default): the <code>.ring</code> files of the folder; <code>"folders"</code>: <code>folder/Name/Name.ring</code></td></tr><tr><td><code>:skip</code></td><td>names of files or folders that are not samples</td></tr><tr><td><code>:needs</code></td><td>a program is a sample only when its text has one of these words</td></tr><tr><td><code>:prefix</code></td><td>the screenshot is <code>&lt;output&gt;/&lt;shots&gt;/&lt;prefix&gt;&lt;name&gt;.png</code>; <code>:shots</code> of the project is <code>img/shots</code> by default</td></tr><tr><td><code>:run</code></td><td>the command shown on the card; <code>{file}</code>, <code>{name}</code> and <code>{folder}</code> are replaced</td></tr><tr><td><code>:args</code></td><td><code>[ ["name", "--draw"] ]</code>: arguments of a program when it is photographed</td></tr><tr><td><code>:delays</code></td><td><code>[ ["name", 3500] ]</code>: milliseconds to wait for the window; <code>:delay</code> (3000) is for the others</td></tr></tbody></table></div>
 <h2 id="p-galleries-the-screenshots">The screenshots<a class="anchor" href="#p-galleries-the-screenshots">#</a></h2>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc shoot [docproject.ring] [gallery ...] [--missing]</code></pre></div>
 <p>starts each program, waits for its window, captures it and closes the program. <code>--missing</code> leaves the samples that have a screenshot already, and gallery names limit the work to those galleries. Then <code>build</code> shows the pictures.</p>
 <p>This works on Windows only: the window is captured with the Windows API called through <a href="https://github.com/ysdragon/ring-cffi">ring-cffi</a> (<code>ringpm install ring-cffi from ysdragon</code>), and the PNG is written by GDI+.</p>
 <p>The project may set <code>:ringexe</code> (the Ring interpreter that runs the programs; by default the one that runs ringdoc, or <code>ring/bin/ring</code> for a <code>ringdoc.exe</code>) and <code>:bin</code> (a folder put first in PATH while the programs run).</p>
@@ -243,7 +243,7 @@ Bonjour, Ring!</code></pre></div>
 </article></section><section class="part" id="p-pdf"><article>
 <h1>The PDF</h1><p class="lead">One PDF of all the pages, with a cover, contents and bookmarks.</p>
 <h2 id="p-pdf-make-it">Make it<a class="anchor" href="#p-pdf-make-it">#</a></h2>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring pdf</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ringdoc pdf</code></pre></div>
 <p>The site is built first when its pages are missing. The files are <code>&lt;output&gt;/pdf/&lt;name&gt;-documentation.html</code> and <code>.pdf</code>. The PDF is printed by headless Chrome or Edge; without one, only the HTML page is made and it can be printed to PDF from any browser.</p>
 <h2 id="p-pdf-what-is-in-it">What is in it<a class="anchor" href="#p-pdf-what-is-in-it">#</a></h2>
 <ul><li>a cover, then the contents (the groups of <code>:pages</code>);</li><li>every page in the order of the project, each on a new page;</li><li>links between pages that go to the place inside the PDF, and bookmarks for the outline of the viewer;</li><li>the folded source blocks are open;</li><li>cards and rows of numbers become tables.</li></ul>
@@ -279,8 +279,8 @@ Bonjour, Ring!</code></pre></div>
 </article></section><section class="part" id="p-tests"><article>
 <h1>Tests and fidelity</h1><p class="lead">How ringdoc is checked.</p>
 <h2 id="p-tests-the-test">The test<a class="anchor" href="#p-tests-the-test">#</a></h2>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring tests/run.ring</code></pre></div>
-<p>builds <code>examples/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring samples/ringdoc/tests/run.ring</code></pre></div>
+<p>builds <code>samples/ringdoc/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
 <h2 id="p-tests-same-pages-as-ringdotnet">Same pages as RingDotNet<a class="anchor" href="#p-tests-same-pages-as-ringdotnet">#</a></h2>
 <p>ringdoc was made from the tools of the RingDotNet documentation. Building the 193 Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.</p>
 <div class="pager"><a href="#p-reference"><small>Previous</small>Reference</a><span></span></div>
