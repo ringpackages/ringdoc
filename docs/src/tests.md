@@ -13,4 +13,4 @@ builds `samples/UsingRingDoc/hello` (the site and the PDF) and checks the pages:
 
 ## Same pages as RingDotNet
 
-ringdoc was made from the tools of the RingDotNet documentation. Building the 193 Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.
+ringdoc was made from the tools of the RingDotNet documentation. Building the Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.
