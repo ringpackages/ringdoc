@@ -23,6 +23,8 @@ aPackageInfo = [
 	:files = 	[
 		"ringdoc.ring",
 		"ringdoclib.ring",
+		"setup.ring",
+		"uninstall.ring",
 		"README.md",
 		"lib/util.ring",
 		"lib/markdown.ring",
@@ -61,5 +63,7 @@ aPackageInfo = [
 	:ringfolderfiles = 	[
 
 	],
-	:run = "ring ringdoc.ring help"
+	:run = "ring ringdoc.ring help",
+	:setup = "ring setup.ring",
+	:remove = "ring uninstall.ring"
 ]

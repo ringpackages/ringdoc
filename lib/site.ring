@@ -10,7 +10,6 @@
 aDocProject = []          # the project (see dpLoadProject)
 aDocPages = []            # [name, title, group] of each page, in the order of the sidebar
 aDpSettings = []          # [project folder, output folder, root folder, source folder, refresh, template, package folder]
-cRingDocHome = ""        # the folder of the package (set by ringdoclib.ring)
 aInternalFunctions = []   # the functions that {{functions:}} leaves out
 
 # ---------------------------------------------------------------- the settings of a run
@@ -487,7 +486,7 @@ func runRing cRel,aArgs
 	next
 	cFolder = parentFolder(cPath)
 	cName = tail(cPath,len(cFolder) + 2)
-	cText = runCommand(cFolder,'"' + exefilename() + '" ' + cName + cArgs,dpGet(:bin,rootFolder()))
+	cText = runCommand(cFolder,'"' + dpRingExe() + '" ' + cName + cArgs,dpGet(:bin,rootFolder()))
 	cText = pyStrip(substr(cText,char(13),""))
 	cText = substr(cText,rootFolder(),"<project>")
 	cText = substr(cText,substr(rootFolder(),"/","\"),"<project>")
@@ -511,6 +510,22 @@ func dpLoadProject cFile
 	ok
 	aDocPages = dpGet(:pages,[])
 	aInternalFunctions = dpGet(:hide,[])
+
+# The Ring interpreter that runs the programs of the project: :ringexe of the project, the running interpreter, or ring in the bin folder
+# next to ringdoc.exe (a ringdoc made with Ring2EXE is in ring/bin)
+func dpRingExe
+
+	cExe = dpGet(:ringexe,"")
+	if cExe != ""
+		return cExe
+	ok
+	if ringdocUnderRing()
+		return exefilename()
+	ok
+	if isWindows()
+		return exefolder() + "ring.exe"
+	ok
+	return exefolder() + "ring"
 
 # The folder of the files of the package: its templates and assets (cRingDocHome is set by ringdoclib.ring, which loads this file)
 func dpPackageFolder

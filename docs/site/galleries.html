@@ -54,7 +54,7 @@
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring shoot [docproject.ring] [gallery ...] [--missing]</code></pre></div>
 <p>starts each program, waits for its window, captures it and closes the program. <code>--missing</code> leaves the samples that have a screenshot already, and gallery names limit the work to those galleries. Then <code>build</code> shows the pictures.</p>
 <p>This works on Windows only: the window is captured with the Windows API called through <a href="https://github.com/ysdragon/ring-cffi">ring-cffi</a> (<code>ringpm install ring-cffi from ysdragon</code>), and the PNG is written by GDI+.</p>
-<p>The project may set <code>:ringexe</code> (the command that runs a Ring program, <code>ring</code> by default) and <code>:bin</code> (a folder put first in PATH while the programs run).</p>
+<p>The project may set <code>:ringexe</code> (the Ring interpreter that runs the programs; by default the one that runs ringdoc, or <code>ring/bin/ring</code> for a <code>ringdoc.exe</code>) and <code>:bin</code> (a folder put first in PATH while the programs run).</p>
 <div class="callout note"><span class="t">Note</span><p>The galleries of RingDotNet (Windows Forms, WPF, applications, Avalonia: 190 cards) made this way are identical to the pages made by its own tools.</p></div>
 <div class="pager"><a href="directives.html"><small>Previous</small>Directives</a><a class="next" href="pdf.html"><small>Next</small>The PDF</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>

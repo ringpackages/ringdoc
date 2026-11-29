@@ -10,13 +10,18 @@
 load "stdlibcore.ring"
 aCliArgs = AppArguments()
 
-# the library is loaded from the folder of this file, so the command works from any folder
+# the library is loaded from the folder of this file (ring ringdoc.ring), or from ring/tools/ringdoc when this is ringdoc.exe in ring/bin,
+# so the command works from any folder
 cCliFile = filename()
-eval('load "' + left(cCliFile,len(cCliFile) - len("ringdoc.ring")) + 'ringdoclib.ring"')
+cCliFolder = left(cCliFile,len(cCliFile) - len("ringdoc.ring"))
+if lower(right(substr(exefilename(),"\","/"),8)) != "ring.exe" and right(substr(exefilename(),"\","/"),5) != "/ring"
+	cCliFolder = exefolder() + "../tools/ringdoc/"
+ok
+eval('load "' + cCliFolder + 'ringdoclib.ring"')
 
 # the screenshots need the Windows API through ring-cffi: lib/shoot.ring is loaded (at the top level, for its globals) only for this command
 if isWindows() and len(aCliArgs) >= 1 and aCliArgs[1] = "shoot"
-	eval('load "' + left(cCliFile,len(cCliFile) - len("ringdoc.ring")) + 'lib/shoot.ring"')
+	eval('load "' + cCliFolder + 'lib/shoot.ring"')
 ok
 
 func main

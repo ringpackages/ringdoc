@@ -4,6 +4,10 @@ A documentation generator for Ring packages, written in Ring. It makes a static 
 
 ringdoc is the tool that was used for the documentation of RingDotNet, made general: the project (pages, name, folders) is described in one file, `docproject.ring`.
 
+## Install
+
+`ringpm install ringdoc` runs `setup.ring`: the files go to `ring/tools/ringdoc` and a launcher `ringdoc` (`ringdoc.bat` on Windows) is put in `ring/bin`, so that `ringdoc build` works from any folder. A `ringdoc.exe` made with Ring2EXE and placed in `ring/bin` finds the same files from its own place (`exefolder()/../tools/ringdoc`) and runs the programs of `{{output:}}` with `ring/bin/ring`. From a source folder, `ring ringdoc.ring ...` uses the files next to the script.
+
 ## Use
 
 Create a project:

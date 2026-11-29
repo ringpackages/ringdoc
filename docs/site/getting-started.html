@@ -40,6 +40,9 @@
 <main>
 <article>
 <h1>Getting started</h1><p class="lead">Make a documentation project, build it, and open the site.</p>
+<h2 id="install">Install<a class="anchor" href="#install">#</a></h2>
+<p><code>ringpm install ringdoc</code> puts the files in <code>ring/tools/ringdoc</code> and a launcher in <code>ring/bin</code>; then <code>ringdoc build</code> works from any folder. Without installing, use <code>ring path/to/ringdoc/ringdoc.ring build</code>.</p>
+<p>The program finds its own files from its place: a <code>ringdoc.exe</code> (made with Ring2EXE) in <code>ring/bin</code> uses <code>ring/tools/ringdoc</code>, and <code>ring ringdoc.ring</code> uses the folder of the script. The Ring interpreter for the programs of <code>{{output:}}</code> is <code>ring/bin/ring</code> next to a <code>ringdoc.exe</code>, the running interpreter otherwise, or <code>:ringexe</code> of the project.</p>
 <h2 id="make-a-project">Make a project<a class="anchor" href="#make-a-project">#</a></h2>
 <p>In the folder of your package:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring path/to/ringdoc/ringdoc.ring new docs "My Package"</code></pre></div>

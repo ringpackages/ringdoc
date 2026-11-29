@@ -6,7 +6,7 @@
 
 load "cffi.ring"
 
-cShootRing = "ring"        # the command that runs a Ring program (:ringexe of the project)
+cShootRing = "ring"        # the command that runs a Ring program (dpRingExe(): :ringexe of the project or the ring of this installation)
 cShootBin = ""             # a folder put first in PATH while the programs run (:bin of the project)
 
 aWin = []                  # the functions of the Windows API, by name (made by winInit)
@@ -263,7 +263,7 @@ func dpShoot cProjectFile,aNames,lMissing
 		cRoot = cHere + "/" + dpGet(:root,"")
 	ok
 	aDpSettings = [cHere,cHere + "/" + dpGet(:output,"docs"),cRoot,cHere + "/" + dpGet(:source,"src"),false,"",dpPackageFolder()]
-	cShootRing = dpGet(:ringexe,"ring")
+	cShootRing = dpRingExe()
 	cShootBin = dpGet(:bin,"")
 	if cShootBin != ""
 		cShootBin = cHere + "/" + cShootBin

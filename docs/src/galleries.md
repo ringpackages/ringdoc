@@ -45,6 +45,6 @@ starts each program, waits for its window, captures it and closes the program. `
 
 This works on Windows only: the window is captured with the Windows API called through [ring-cffi](https://github.com/ysdragon/ring-cffi) (`ringpm install ring-cffi from ysdragon`), and the PNG is written by GDI+.
 
-The project may set `:ringexe` (the command that runs a Ring program, `ring` by default) and `:bin` (a folder put first in PATH while the programs run).
+The project may set `:ringexe` (the Ring interpreter that runs the programs; by default the one that runs ringdoc, or `ring/bin/ring` for a `ringdoc.exe`) and `:bin` (a folder put first in PATH while the programs run).
 
 > [!NOTE] The galleries of RingDotNet (Windows Forms, WPF, applications, Avalonia: 190 cards) made this way are identical to the pages made by its own tools.
