@@ -1,6 +1,7 @@
 # The command line of ringdoc.
 #
 #     ring cli.ring build [docproject.ring] [--refresh]       make the HTML of a project (the project file is docproject.ring in the current folder)
+#     ring cli.ring pdf [docproject.ring] [--html-only]       one PDF of all the pages (headless Chrome or Edge); the site is built first when needed
 #     ring cli.ring new <folder> [name]                       make the files of a new project in a folder
 #     ring cli.ring help
 
@@ -17,6 +18,8 @@ func main
 	switch cCommand
 	on "build"
 		build()
+	on "pdf"
+		makePdf()
 	on "new"
 		newProject()
 	other
@@ -28,6 +31,7 @@ func help
 	? "ringdoc: the documentation of a Ring package from Markdown pages"
 	? ""
 	? "    ring cli.ring build [docproject.ring] [--refresh]"
+	? "    ring cli.ring pdf [docproject.ring] [--html-only]"
 	? "    ring cli.ring new <folder> [name]"
 
 func build
@@ -47,6 +51,28 @@ func build
 	ok
 	aResult = dpBuild(cFull,lRefresh)
 	? "built " + aResult[1] + " pages, " + aResult[2] + " search entries"
+
+func makePdf
+
+	cProject = "docproject.ring"
+	lHtmlOnly = False
+	for nArg = 4 to len(sysargv)
+		if sysargv[nArg] = "--html-only"
+			lHtmlOnly = True
+		else
+			cProject = sysargv[nArg]
+		ok
+	next
+	cFull = cProject
+	if not (substr(cProject,":") > 0 or left(cProject,1) = "/" or left(cProject,1) = "\")
+		cFull = currentdir() + "/" + cProject
+	ok
+	cResult = dpPdf(cFull,lHtmlOnly)
+	if cResult = ""
+		? "No PDF: Chrome or Edge was not found (or did not write the file); the page pdf/*-documentation.html can be printed to PDF"
+	else
+		? "-> " + cResult
+	ok
 
 # The files of a new project: the project file and two pages
 func newProject

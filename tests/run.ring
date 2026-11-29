@@ -19,6 +19,7 @@ if left(cHome, 2) = "./" or not (substr(cHome, ":") > 0 or left(cHome, 1) = "/")
 ok
 chdir(cExample)
 system("ring " + '"' + cCli + '"' + " build --refresh")
+system("ring " + '"' + cCli + '"' + " pdf")
 chdir(cDir)
 
 cIndex = readText(cDocs + "index.html")
@@ -36,6 +37,16 @@ check(substr(cRef, "The greeter greets in a language") > 0, "the reference has t
 check(substr(cSearch, "greeting") > 0, "the search index has the words of the pages")
 check(fexists(cDocs + "assets/style.css"), "style.css is copied")
 check(fexists(cDocs + "assets/site.js"), "site.js is copied")
+cPdf = cDocs + "pdf/Hello-documentation.pdf"
+cPdfHtml = readText(cDocs + "pdf/Hello-documentation.html")
+check(substr(cPdfHtml, 'id="p-guide"') > 0, "the pdf page has the guide")
+check(substr(cPdfHtml, 'href="#p-guide"') > 0, "the contents link inside the document")
+check(substr(cPdfHtml, "<details open") > 0, "the source blocks are open in the pdf page")
+if fexists(cPdf)
+	check(len(read(cPdf)) > 10000, "the PDF is written")
+else
+	? "skip the PDF file: no Chrome or Edge found"
+ok
 
 ? ""
 ? "" + (nCount - nFailed) + " of " + nCount + " passed"

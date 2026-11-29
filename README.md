@@ -41,6 +41,14 @@ aDocProject = [
 
 Optional keys: `:root` (the folder the paths of the directives are relative to), `:template` (your own `page.template`), `:bin` (a folder added to PATH when programs run), `:hide`. A folder `assets/` in the project overrides `style.css` and `site.js`.
 
+## PDF
+
+```
+ring cli.ring pdf [docproject.ring] [--html-only]
+```
+
+One PDF of all the pages (cover, contents, bookmarks, links between pages inside the PDF, source blocks open) in `<output>/pdf/<name>-documentation.pdf`. It is printed by headless Chrome or Edge; without one, the HTML page `...-documentation.html` is made and can be printed to PDF. The cover is plain (name, tagline, description); a `cover.svg` in the project (with `@NAME@` and `@TAGLINE@`), a `pdfdoc.template` or an `assets/pdf.css` replace or extend the defaults.
+
 ## Markdown
 
 Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlighting for Ring, C# and markup, and these directives:
@@ -54,10 +62,10 @@ Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlightin
 
 ## Example and tests
 
-`examples/hello` is a small project. `ring tests/run.ring` (from this folder) builds it and checks the pages.
+`examples/hello` is a small project. `ring tests/run.ring` (from this folder) builds it, makes its PDF and checks the pages.
 
 Building the 193 pages of the RingDotNet documentation with ringdoc gives article bodies identical to the pages RingDotNet made with its own tools.
 
 ## Not yet
 
-PDF output, the gallery of screenshots and the API index of a big package are still in RingDotNet's own tools (`docs/tools`); they are to move here.
+The gallery of screenshots and the API index of a big package are still in RingDotNet's own tools (`docs/tools`); they are to move here.
