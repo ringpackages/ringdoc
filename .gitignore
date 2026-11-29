@@ -1,2 +1,28 @@
+# The cache of the outputs of {{output:}} (made in the folder of each documentation project)
 .ringdoc-cache/
+
+# The documentation made from the example project (ringdoc build); the documentation of ringdoc itself, docs/site, is kept
 samples/UsingRingDoc/hello/docs/
+
+# Left by Ring2EXE when ringdoc.exe is made (ring setup.ring --package makes bin/ringdoc.exe and removes most of them)
+tools/ringdoc/ringdoc.exe
+tools/ringdoc/*.ringo
+tools/ringdoc/*.obj
+tools/ringdoc/*.exp
+tools/ringdoc/*.lib
+tools/ringdoc/*.c
+tools/ringdoc/*_build*.bat
+tools/ringdoc/*_build*.sh
+ring.ringo
+
+# Temporary files
+*.tmp
+*.bak
+ringdoc_output.txt
+
+# The system and the editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
