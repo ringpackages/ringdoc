@@ -1,7 +1,7 @@
 # Installs ringdoc into the Ring folder:
 #
 #   ring/tools/ringdoc/      ringdoc.ring, ringdoclib.ring, lib/, templates/, assets/ (the files that ringdoc finds from its own place)
-#   ring/bin/ringdoc.bat     (Windows) or ring/bin/ringdoc (Linux, macOS): runs ring/tools/ringdoc/ringdoc.ring
+#   ring/bin/ringdoc.exe     (ringdoc on Linux and macOS): the program made with Ring2EXE from ringdoc.ring; if Ring2EXE has no C compiler, a launcher
 #
 # ringpm runs it in the folder of the package. ring setup.ring <ring folder> installs into another Ring folder (to test it).
 # When ringdoc.exe is made with Ring2EXE and put in ring/bin, it finds the same files in ring/tools/ringdoc and the launcher is not needed.
@@ -36,13 +36,48 @@ func main
 	if not direxists(cRing + "bin")
 		rdMakeDir(cRing + "bin")
 	ok
-	if isWindows()
-		write(cRing + "bin/ringdoc.bat","@echo off" + nl + '"%~dp0ring.exe" "%~dp0..\tools\ringdoc\ringdoc.ring" %*' + nl)
+	# ringdoc.exe: the program made with Ring2EXE, in ring/bin (it finds the files above from its own place)
+	if buildExe(cTools,cRing)
+		? "ringdoc.exe is in " + cRing + "bin"
 	else
-		write(cRing + "bin/ringdoc","#!/bin/sh" + nl + 'exec "$(dirname "$0")/ring" "$(dirname "$0")/../tools/ringdoc/ringdoc.ring" "$@"' + nl)
-		systemSilent("chmod +x " + cRing + "bin/ringdoc")
+		? "Ring2EXE could not make ringdoc.exe (a C compiler is needed): a launcher is installed instead"
+		if isWindows()
+			write(cRing + "bin/ringdoc.bat","@echo off" + nl + '"%~dp0ring.exe" "%~dp0..	oolsingdocingdoc.ring" %*' + nl)
+		else
+			write(cRing + "bin/ringdoc","#!/bin/sh" + nl + 'exec "$(dirname "$0")/ring" "$(dirname "$0")/../tools/ringdoc/ringdoc.ring" "$@"' + nl)
+			systemSilent("chmod +x " + cRing + "bin/ringdoc")
+		ok
 	ok
 	? "Done: run  ringdoc help"
+
+# Makes ring/bin/ringdoc.exe (ringdoc on Linux and macOS) from ringdoc.ring with Ring2EXE, which is next to the Ring interpreter that runs this setup.
+# Without a C compiler Ring2EXE makes a program that needs ring.ringo in the current folder: that one is not kept. Returns true when the program is made.
+func buildExe cTools,cRing
+
+	cName = "ringdoc"
+	if isWindows()
+		cName = "ringdoc.exe"
+	ok
+	cRing2Exe = exefolder() + "ring2exe"
+	cDir = currentdir()
+	chdir(cTools)
+	remove(cName)
+	remove("ring.ringo")
+	systemSilent('"' + cRing2Exe + '" ringdoc.ring')
+	lOk = fexists(cName) and not fexists("ring.ringo")
+	remove("ring.ringo")
+	if lOk
+		remove(cRing + "bin/" + cName)
+		if isWindows()
+			systemSilent('move /Y "' + cName + '" "' + substr(cRing,"/","\") + 'bin' + cName + '" > nul')
+		else
+			systemSilent("mv '" + cName + "' '" + cRing + "bin/" + cName + "'")
+		ok
+	else
+		remove(cName)
+	ok
+	chdir(cDir)
+	return lOk
 
 func rdMakeDir cPath
 

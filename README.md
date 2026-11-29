@@ -6,7 +6,7 @@ ringdoc is the tool that was used for the documentation of RingDotNet, made gene
 
 ## Install
 
-`ringpm install ringdoc` runs `setup.ring`: the files go to `ring/tools/ringdoc` and a launcher `ringdoc` (`ringdoc.bat` on Windows) is put in `ring/bin`, so that `ringdoc build` works from any folder. A `ringdoc.exe` made with Ring2EXE and placed in `ring/bin` finds the same files from its own place (`exefolder()/../tools/ringdoc`) and runs the programs of `{{output:}}` with `ring/bin/ring`. From a source folder, `ring ringdoc.ring ...` uses the files next to the script.
+`ringpm install ringdoc` runs `setup.ring`: the files go to `ring/tools/ringdoc` and `ringdoc.exe` (`ringdoc` on Linux and macOS) is made from `ringdoc.ring` with Ring2EXE and put in `ring/bin`, so that `ringdoc build` works from any folder. The program finds its files from its own place (`exefolder()/../tools/ringdoc`) and runs the programs of `{{output:}}` with `ring/bin/ring`. If Ring2EXE cannot make the program (no C compiler), a small launcher is installed in its place. From a source folder, `ring ringdoc.ring ...` uses the files next to the script.
 
 ## Use
 

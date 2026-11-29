@@ -5,7 +5,7 @@ lead: Make a documentation project, build it, and open the site.
 
 ## Install
 
-`ringpm install ringdoc` puts the files in `ring/tools/ringdoc` and a launcher in `ring/bin`; then `ringdoc build` works from any folder. Without installing, use `ring path/to/ringdoc/ringdoc.ring build`.
+`ringpm install ringdoc` puts the files in `ring/tools/ringdoc` and `ringdoc.exe`, made with Ring2EXE, in `ring/bin` (a small launcher takes its place when there is no C compiler); then `ringdoc build` works from any folder. Without installing, use `ring path/to/ringdoc/ringdoc.ring build`.
 
 The program finds its own files from its place: a `ringdoc.exe` (made with Ring2EXE) in `ring/bin` uses `ring/tools/ringdoc`, and `ring ringdoc.ring` uses the folder of the script. The Ring interpreter for the programs of `{{output:}}` is `ring/bin/ring` next to a `ringdoc.exe`, the running interpreter otherwise, or `:ringexe` of the project.
 
