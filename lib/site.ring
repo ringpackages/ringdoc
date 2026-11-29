@@ -447,6 +447,12 @@ func directiveHtml cCmd
 	if hasPrefix(cCmd,"functions:")
 		return functionsTable(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
 	ok
+	if hasPrefix(cCmd,"reference:")
+		return referenceHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
+	ok
+	if hasPrefix(cCmd,"index:")
+		return indexHtml(pyStrip(tail(cCmd,substr(cCmd,":") + 1)))
+	ok
 	return "<!-- unknown directive " + esc(cCmd) + " -->"
 
 # The output of a Ring program of the project: it is kept in the cache folder of the project (--refresh runs the program again)

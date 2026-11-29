@@ -28,6 +28,7 @@ aPackageInfo = [
 		"lib/markdown.ring",
 		"lib/site.ring",
 		"lib/pdf.ring",
+		"lib/reference.ring",
 		"templates/page.template",
 		"templates/pdfdoc.template",
 		"assets/style.css",

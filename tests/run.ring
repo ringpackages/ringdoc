@@ -37,6 +37,11 @@ check(substr(cRef, "The greeter greets in a language") > 0, "the reference has t
 check(substr(cSearch, "greeting") > 0, "the search index has the words of the pages")
 check(fexists(cDocs + "assets/style.css"), "style.css is copied")
 check(fexists(cDocs + "assets/site.js"), "site.js is copied")
+check(substr(cRef, 'id="class-Greeter"') > 0, "{{reference:}} has a section for the class")
+check(substr(cRef, 'id="m-Greeter-say"') > 0, "{{reference:}} has the methods of the class")
+check(substr(cRef, 'id="fn-greet"') > 0, "{{reference:}} has the functions")
+check(substr(cRef, 'href="#class-Greeter"') > 0, "{{index:}} links to the entries")
+check(substr(cRef, "<td><code>cLanguage</code></td>") > 0, "{{reference:}} lists the attributes of the class")
 cPdf = cDocs + "pdf/Hello-documentation.pdf"
 cPdfHtml = readText(cDocs + "pdf/Hello-documentation.html")
 check(substr(cPdfHtml, 'id="p-guide"') > 0, "the pdf page has the guide")

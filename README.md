@@ -59,6 +59,10 @@ Headings, lists, tables, quotes, `> [!NOTE]` notes, fenced code with highlightin
 | `{{source:path}}` | the file in a folded block |
 | `{{output:path}}` | the output of running a Ring program (cached) |
 | `{{functions:path}}` | a table of the functions and methods of a Ring file with their comments |
+| `{{reference:a.ring b.ring}}` | the reference of the source: a table of the functions, a section for each class with its attributes and methods, each with the comment above it |
+| `{{index:a.ring b.ring}}` | an alphabetical list of the functions and classes, linked to the entries of `{{reference:}}` on the same page |
+
+A comment is the `#` or `//` lines just above a function, class or attribute (a blank line ends it). After the first `class` line every `func` is a method (the order of Ring: statements, functions, classes). Members after `private` and the names in `:hide` are left out.
 
 ## Example and tests
 
@@ -68,4 +72,4 @@ Building the 193 pages of the RingDotNet documentation with ringdoc gives articl
 
 ## Not yet
 
-The gallery of screenshots and the API index of a big package are still in RingDotNet's own tools (`docs/tools`); they are to move here.
+The gallery of screenshots is still in RingDotNet's own tools (`docs/tools`); it is to move here.

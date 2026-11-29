@@ -13,6 +13,7 @@ cRingDocFolder = left(cRingDocFile,len(cRingDocFile) - len("ringdoc.ring"))
 eval('load "' + cRingDocFolder + 'lib/util.ring"')
 eval('load "' + cRingDocFolder + 'lib/markdown.ring"')
 eval('load "' + cRingDocFolder + 'lib/site.ring"')
+eval('load "' + cRingDocFolder + 'lib/reference.ring"')
 eval('load "' + cRingDocFolder + 'lib/pdf.ring"')
 cRingDocHome = substr(cRingDocFolder,"\","/")
 if right(cRingDocHome,1) = "/"
