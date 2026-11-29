@@ -41,8 +41,8 @@ The project file is the `docproject.ring` of the current folder when none is giv
 
 ## A complete small example
 
-`samples/ringdoc/hello` of the package is a project with a guide, a program with its output and a reference page:
+`samples/UsingRingDoc/hello` of the package is a project with a guide, a program with its output and a reference page:
 
-{{file:samples/ringdoc/hello/docproject.ring}}
+{{file:samples/UsingRingDoc/hello/docproject.ring}}
 
 > [!NOTE] Pages are listed in `:pages` as `[file, title, group]`. The groups, in the order of first use, are the sections of the sidebar.

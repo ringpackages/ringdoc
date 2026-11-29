@@ -12,7 +12,7 @@ The folders of the package are the ones it has in the Ring folder, as for the ot
 |---|---|
 | `bin/ringdoc.exe` | `ring/bin/ringdoc.exe`: the program, made with Ring2EXE (`ring setup.ring --package` makes it again) |
 | `tools/ringdoc/` | `ring/tools/ringdoc/`: `ringdoc.ring`, `ringdoclib.ring`, `lib/`, `templates/`, `assets/` |
-| `samples/ringdoc/` | `ring/samples/ringdoc/`: the example project `hello` and the test |
+| `samples/UsingRingDoc/` | `ring/samples/UsingRingDoc/`: the example project `hello` and the test |
 | `docs/` | the documentation of ringdoc, made with ringdoc (not installed) |
 
 `ringpm install ringdoc` copies the files (`:ringfolderfiles` of `package.ring`) and runs `setup.ring`, which makes `ringdoc` with Ring2EXE (`locatevc.bat`, then `ring2exe ringdoc.ring -static`) where the package has no program ready (Linux, macOS), or installs a small launcher when there is no C compiler. The program finds its files from its own place (`exefolder()/../tools/ringdoc`) and runs the programs of `{{output:}}` with `ring/bin/ring`. From a source folder, `ring tools/ringdoc/ringdoc.ring ...` uses the files next to the script.
@@ -88,4 +88,4 @@ The documentation of ringdoc is made with ringdoc: `docs/src` (pages) and `docs/
 
 ## Example and tests
 
-`samples/ringdoc/hello` is a small project. `ring samples/ringdoc/tests/run.ring` builds it, makes its PDF and checks the pages.
+`samples/UsingRingDoc/hello` is a small project. `ring samples/UsingRingDoc/tests/run.ring` builds it, makes its PDF and checks the pages.

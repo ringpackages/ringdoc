@@ -1,4 +1,4 @@
-# Removes ringdoc from the Ring folder: tools/ringdoc, samples/ringdoc, and the program (or the launcher) in bin
+# Removes ringdoc from the Ring folder: tools/ringdoc, samples/UsingRingDoc, and the program (or the launcher) in bin
 # ring uninstall.ring <ring folder> removes it from another Ring folder.
 
 load "stdlibcore.ring"
@@ -12,7 +12,7 @@ func main
 	ok
 	cRing = substr(cRing,"\","/")
 	? "Removing ringdoc from " + cRing
-	aFolders = ["tools/ringdoc","samples/ringdoc"]
+	aFolders = ["tools/ringdoc","samples/UsingRingDoc"]
 	for cFolder in aFolders
 		if direxists(cRing + cFolder)
 			if isWindows()

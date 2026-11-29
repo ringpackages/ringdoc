@@ -102,8 +102,8 @@ ringdoc build</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th>Command</th><th>Does</th></tr></thead><tbody><tr><td><code>build [docproject.ring] [--refresh]</code></td><td>makes the HTML site and the search index</td></tr><tr><td><code>pdf [docproject.ring] [--html-only]</code></td><td>makes one PDF (the site is built first when needed)</td></tr><tr><td><code>new &lt;folder&gt; [name]</code></td><td>makes the files of a new project</td></tr><tr><td><code>help</code></td><td>lists the commands</td></tr></tbody></table></div>
 <p>The project file is the <code>docproject.ring</code> of the current folder when none is given. The commands work from any folder because ringdoc finds its own files from its place.</p>
 <h2 id="p-getting-started-a-complete-small-example">A complete small example<a class="anchor" href="#p-getting-started-a-complete-small-example">#</a></h2>
-<p><code>samples/ringdoc/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/ringdoc/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
+<p><code>samples/UsingRingDoc/hello</code> of the package is a project with a guide, a program with its output and a reference page:</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingRingDoc/hello/docproject.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="c"># The example project of ringdoc: a tiny package (hello.ring) with a guide and a reference page made from its source.</span>
 <span class="c">#</span>
 <span class="c">#     ringdoc build</span>
 
@@ -200,15 +200,15 @@ lead: A first program.
 <h1>Directives</h1><p class="lead">A line with a directive in a page is replaced by a file, an output or a reference made from the package.</p>
 <h2 id="p-directives-files">Files<a class="anchor" href="#p-directives-files">#</a></h2>
 <p>The paths of the directives are relative to <code>:root</code> of the project. <code>{{file:}}</code> shows the file as it is in a code block, <code>{{source:}}</code> shows it in a block that starts folded.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:samples/ringdoc/hello/demo.ring}}</code></pre></div>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/ringdoc/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{file:samples/UsingRingDoc/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>samples/UsingRingDoc/hello/demo.ring</span><button class="copy" type="button">Copy</button></div><pre><code><span class="k">load</span> <span class="s">"hello.ring"</span>
 
 ? greet(<span class="s">"Ring"</span>)
 oGreeter = <span class="k">new</span> <span class="t">Greeter</span>(<span class="s">"fr"</span>)
 ? oGreeter.<span class="f">say</span>(<span class="s">"Ring"</span>)</code></pre></div>
 <h2 id="p-directives-output">Output<a class="anchor" href="#p-directives-output">#</a></h2>
 <p><code>{{output:demo.ring}}</code> runs the program and shows what it prints. The output is kept in <code>.ringdoc-cache</code> in the project folder; <code>build --refresh</code> runs it again. Arguments follow the path: <code>{{output:tool.ring --demo}}</code>.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:samples/ringdoc/hello/demo.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{output:samples/UsingRingDoc/hello/demo.ring}}</code></pre></div>
 <div class="code out"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Output</span><button class="copy" type="button">Copy</button></div><pre><code>Hello, Ring!
 Bonjour, Ring!</code></pre></div>
 <h2 id="p-directives-functions">Functions<a class="anchor" href="#p-directives-functions">#</a></h2>
@@ -216,7 +216,7 @@ Bonjour, Ring!</code></pre></div>
 <h2 id="p-directives-reference">Reference<a class="anchor" href="#p-directives-reference">#</a></h2>
 <p><code>{{reference:a.ring b.ring}}</code> is the full reference of the files: a table of the functions, then a section for each class with its attributes and methods. <code>{{index:a.ring b.ring}}</code> is an alphabetical list of the names linked to them on the same page.</p>
 <p>A comment is the <code>#</code> or <code>//</code> lines just above a function, class or attribute; a blank line ends it. After the first <code>class</code> line every <code>func</code> is a method of the class, the order of Ring (statements, functions, classes). The members after <code>private</code> and the names in <code>:hide</code> are left out.</p>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:samples/ringdoc/hello/hello.ring}}</code></pre></div>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>{{reference:samples/UsingRingDoc/hello/hello.ring}}</code></pre></div>
 <div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="p-directives-fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="p-directives-fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="p-directives-class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="p-directives-m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="p-directives-m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
 <div class="pager"><a href="#p-markdown"><small>Previous</small>Writing pages</a><a class="next" href="#p-galleries"><small>Next</small>Galleries and screenshots</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
@@ -279,8 +279,8 @@ Bonjour, Ring!</code></pre></div>
 </article></section><section class="part" id="p-tests"><article>
 <h1>Tests and fidelity</h1><p class="lead">How ringdoc is checked.</p>
 <h2 id="p-tests-the-test">The test<a class="anchor" href="#p-tests-the-test">#</a></h2>
-<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring samples/ringdoc/tests/run.ring</code></pre></div>
-<p>builds <code>samples/ringdoc/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
+<div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span></span><button class="copy" type="button">Copy</button></div><pre><code>ring samples/UsingRingDoc/tests/run.ring</code></pre></div>
+<p>builds <code>samples/UsingRingDoc/hello</code> (the site and the PDF) and checks the pages: the sidebar, the output of the program, the reference entries, the search index, the PDF page and the PDF file.</p>
 <h2 id="p-tests-same-pages-as-ringdotnet">Same pages as RingDotNet<a class="anchor" href="#p-tests-same-pages-as-ringdotnet">#</a></h2>
 <p>ringdoc was made from the tools of the RingDotNet documentation. Building the 193 Markdown pages of RingDotNet with ringdoc gives article bodies that are byte for byte the pages RingDotNet made with its own tools.</p>
 <div class="pager"><a href="#p-reference"><small>Previous</small>Reference</a><span></span></div>

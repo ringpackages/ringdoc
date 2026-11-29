@@ -1,6 +1,6 @@
 # Tests of ringdoc: builds the example project and checks the pages
 #
-#     ring samples/ringdoc/tests/run.ring
+#     ring samples/UsingRingDoc/tests/run.ring
 
 cTestFile = substr(filename(), "\\", "/")
 if not (substr(cTestFile, ":") > 0 or left(cTestFile, 1) = "/")

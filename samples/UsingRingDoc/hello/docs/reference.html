@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reference · Hello</title>
+<meta name="description" content="The functions and the class of Hello.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.SITE_ROOT="";</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</head>
+<body>
+<header class="topbar">
+	<button class="iconbtn" id="menu" aria-label="Menu">☰</button>
+	<a class="brand" href="index.html"><span class="logo">H</span>Hello<small>an example</small></a>
+	<span class="spacer"></span>
+	<div class="search">
+		<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="9" r="6"/><path d="M14 14l4 4"/></svg>
+		<input id="q" type="search" placeholder="Search the docs  ( / )" autocomplete="off">
+		<div class="results" id="results"></div>
+	</div>
+	<button class="iconbtn" id="theme" aria-label="Theme">☾</button>
+</header>
+<nav class="sidebar">
+<h4>Start</h4>
+<a href="index.html">Overview</a>
+<a href="guide.html">Guide</a>
+<a href="samples.html">Samples</a>
+<h4>Reference</h4>
+<a href="reference.html" class="cur">Reference</a>
+</nav>
+<main>
+<article>
+<h1>Reference</h1><p class="lead">The functions and the class of Hello.</p>
+<h2 id="the-functions-and-the-class">The functions and the class<a class="anchor" href="#the-functions-and-the-class">#</a></h2>
+<p>The table is made from <code>hello.ring</code>: the name of each function or method, its parameters and the comment above it.</p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr><td><code>greeting(cLanguage)</code></td><td>A tiny package: greetings in a few languages The greeting of a language: "en", "fr" or "ar"</td></tr><tr><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr><tr><td><code>Greeter.init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr><td><code>Greeter.say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
+<h2 id="the-same-with-reference">The same with {{reference:}}<a class="anchor" href="#the-same-with-reference">#</a></h2>
+<p>The names:</p>
+<p class="refindex"><a href="#class-Greeter"><code>Greeter</code></a> &middot; <a href="#fn-greeting"><code>greeting</code></a> &middot; <a href="#fn-greet"><code>greet</code></a></p>
+<div class="tablewrap"><table><thead><tr><th>Function</th><th>Description</th></tr></thead><tbody><tr id="fn-greeting"><td><code>greeting(cLanguage)</code></td><td>The greeting of a language: "en", "fr" or "ar"</td></tr><tr id="fn-greet"><td><code>greet(cName)</code></td><td>A greeting for a name: greet("Ring") is "Hello, Ring!"</td></tr></tbody></table></div><h3 id="class-Greeter"><code>Greeter</code></h3><div class="tablewrap"><table><thead><tr><th>Attribute</th><th>Value</th><th>Description</th></tr></thead><tbody><tr><td><code>cLanguage</code></td><td><code>"en"</code></td><td></td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>Method</th><th>Description</th></tr></thead><tbody><tr id="m-Greeter-init"><td><code>init(cNewLanguage)</code></td><td>The greeter greets in a language</td></tr><tr id="m-Greeter-say"><td><code>say(cName)</code></td><td>The greeting for a name, in the language of the greeter</td></tr></tbody></table></div>
+<div class="pager"><a href="samples.html"><small>Previous</small>Samples</a><span></span></div>
+<footer class="site">Hello - an example of a documentation made with ringdoc.</footer>
+</article>
+<aside class="toc" id="toc"></aside>
+</main>
+</body>
+</html>
