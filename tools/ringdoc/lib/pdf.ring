@@ -12,6 +12,7 @@ aPdfBrowsers = [
 	"/usr/bin/chromium-browser",
 	"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 ]
+aPdfFolders = []         # the folders of :pdffolders (the names that begin the parts that come from them)
 
 # Makes <output>/pdf/<name>-documentation.html and .pdf. The site is built first when its pages are missing.
 # Returns the path of the PDF, or "" when there is no browser (the HTML page is still made).
@@ -39,6 +40,28 @@ func dpPdf cProjectFile,lHtmlOnly
 			aKnown + aPage[1]
 		ok
 	next
+	# :pdffolders = [ [folder, heading] ]: the pages of a folder of the output (made by :prebuild, for example) are the last parts of the PDF,
+	# named <folder>-<page>
+	aPdfFolders = []
+	aExtra = []
+	aFolderSpecs = dpGet(:pdffolders,[])
+	for aSpec in aFolderSpecs
+		aNames = []
+		if direxists(cDocs + "/" + aSpec[1])
+			aFiles = listNames(cDocs + "/" + aSpec[1])
+			for cFile in aFiles
+				if hasSuffix(cFile,".html")
+					aNames + left(cFile,len(cFile) - 5)
+				ok
+			next
+		ok
+		aNames = sort(aNames)
+		for cExtraName in aNames
+			aKnown + (aSpec[1] + "-" + cExtraName)
+		next
+		aPdfFolders + aSpec[1]
+		aExtra + [aSpec[1],aSpec[2],aNames]
+	next
 	aParts = []
 	aToc = []
 	cSection = ""
@@ -59,6 +82,17 @@ func dpPdf cProjectFile,lHtmlOnly
 		aParts + ('<section class="part" id="p-' + aPage[1] + '"><article>' + cBody + "</article></section>")
 	next
 	aToc + "</ol>"
+	for aOne in aExtra
+		if len(aOne[3]) > 0
+			aToc + ("<h2>" + escQ(aOne[2]) + "</h2><ol>")
+			for cExtraName in aOne[3]
+				cPartName = aOne[1] + "-" + cExtraName
+				aToc + ('<li><a href="#p-' + cPartName + '">' + escQ(cExtraName) + "</a></li>")
+				aParts + ('<section class="part apipart" id="p-' + cPartName + '"><article>' + rewriteBody(articleOf(cDocs,cPartName),cPartName,aKnown) + "</article></section>")
+			next
+			aToc + "</ol>"
+		ok
+	next
 	cHome = dpPackageFolder()
 	cCss = readText(cHome + "/assets/pdf.css")
 	cProjectCss = cHere + "/assets/pdf.css"
@@ -101,13 +135,54 @@ func dpPdf cProjectFile,lHtmlOnly
 	ok
 	return ""
 
+# the folder of :pdffolders that a part belongs to (<folder>-<page>), or "" for a page of the project
+func pdfFolderOf cName
+
+	for aPage in aDocPages
+		if aPage[1] = cName
+			return ""
+		ok
+	next
+	for cFolder in aPdfFolders
+		if hasPrefix(cName,cFolder + "-")
+			return cFolder
+		ok
+	next
+	return ""
+
 # the cover: the project's cover.svg (the text @NAME@ and @TAGLINE@ are replaced), or a plain one made from the name and the tagline
 func pdfCover cHere,cName
 
-	if fexists(cHere + "/cover.svg")
-		cSvg = readText(cHere + "/cover.svg")
+	# :pdffiles is the folder (in the project folder) of cover.svg
+	cFiles = cHere
+	if dpGet(:pdffiles,"") != ""
+		cFiles = cHere + "/" + dpGet(:pdffiles,"")
+	ok
+	if fexists(cFiles + "/cover.svg")
+		cSvg = readText(cFiles + "/cover.svg")
 		cSvg = substr(cSvg,"@NAME@",escQ(cName))
 		cSvg = substr(cSvg,"@TAGLINE@",escQ(dpGet(:tagline,"")))
+		# @IMAGE:file.png@ is the image (a file next to cover.svg) written into the SVG
+		while true
+			nAt = substr(cSvg,"@IMAGE:")
+			if nAt = 0
+				exit
+			ok
+			nEnd = findFrom(cSvg,"@",nAt + 7)
+			if nEnd = 0
+				exit
+			ok
+			cFile = part(cSvg,nAt + 7,nEnd - 1)
+			cSvg = left(cSvg,nAt - 1) + "data:image/png;base64," + base64Encode(read(cFiles + "/" + cFile)) + tail(cSvg,nEnd + 1)
+		end
+		# the XML declaration is not allowed inside the HTML page
+		nAt = substr(cSvg,"<?xml")
+		if nAt > 0
+			nGt = findFrom(cSvg,">",nAt)
+			if nGt > 0 and cSvg[nGt - 1] = "?"
+				cSvg = left(cSvg,nAt - 1) + tail(cSvg,nGt + 1)
+			ok
+		ok
 		return cSvg
 	ok
 	return '<div class="plaincover"><h1>' + escQ(cName) + '</h1><p>' + escQ(dpGet(:tagline,"")) + '</p><small>' + escQ(dpGet(:description,"")) + '</small></div>'
@@ -115,7 +190,12 @@ func pdfCover cHere,cName
 # the part of a page between <article> and </article>
 func articleOf cDocs,cName
 
-	cText = readText(cDocs + "/" + cName + ".html")
+	cPath = cDocs + "/" + cName + ".html"
+	cFolder = pdfFolderOf(cName)
+	if cFolder != "" and not fexists(cPath)
+		cPath = cDocs + "/" + cFolder + "/" + tail(cName,len(cFolder) + 2) + ".html"
+	ok
+	cText = readText(cPath)
 	nStart = substr(cText,"<article>") + 9
 	nEnd = substr(cText,"</article>")
 	return part(cText,nStart,nEnd - 1)
@@ -321,10 +401,19 @@ func linkText cHref,cName,aKnown
 		cPage = left(cHref,nHash - 1)
 		cFragment = tail(cHref,nHash + 1)
 	ok
-	if hasPrefix(cPage,"api/")
-		cPage = "api-" + tail(cPage,5)
-	but hasPrefix(cName,"api-") and not hasPrefix(cPage,"../") and hasSuffix(cPage,".html")
-		cPage = "api-" + cPage
+	cInFolder = pdfFolderOf(cName)
+	lFolderLink = false
+	for cFolder in aPdfFolders
+		if hasPrefix(cPage,cFolder + "/")
+			cPage = cFolder + "-" + tail(cPage,len(cFolder) + 2)
+			lFolderLink = true
+			exit
+		ok
+	next
+	if lFolderLink
+		# done
+	but cInFolder != "" and not hasPrefix(cPage,"../") and hasSuffix(cPage,".html")
+		cPage = cInFolder + "-" + cPage
 	but hasPrefix(cPage,"../")
 		cPage = tail(cPage,4)
 	ok

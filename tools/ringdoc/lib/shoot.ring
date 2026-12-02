@@ -284,4 +284,55 @@ func dpShoot cProjectFile,aNames,lMissing
 			aResults + shootWindow(aItem[6],aItem[7],cPng,aItem[9],aItem[8])
 		next
 	next
+	# :shotlist: single shots of programs, some in a later state. A list (or the name of a function that returns it) of
+	# [group, folder, program, png file, delay in ms, marker line, injected code, file to delete before and after]
+	# The code is put before the marker line, in a temporary copy of the program. The shots are chosen by group or by the name of the png (without .png).
+	xShots = dpGet(:shotlist,[])
+	if isString(xShots)
+		cDpResult = ""
+		eval("cDpResult = " + xShots + "()")
+		xShots = cDpResult
+	ok
+	for aShot in xShots
+		cPngName = aShot[4]
+		if hasSuffix(cPngName,".png")
+			cPngName = left(cPngName,len(cPngName) - 4)
+		ok
+		if len(aNames) > 0 and find(aNames,aShot[1]) = 0 and find(aNames,cPngName) = 0
+			loop
+		ok
+		cPng = shotsFolder() + "/" + aShot[4]
+		if lMissing and fexists(cPng)
+			loop
+		ok
+		cFolder = cRoot + "/" + aShot[2]
+		cScript = aShot[3]
+		cDelete = ""
+		if len(aShot) >= 8 and aShot[8] != ""
+			cDelete = cFolder + "/" + aShot[8]
+		ok
+		if cDelete != "" and fexists(cDelete)
+			remove(cDelete)
+		ok
+		lTemp = false
+		if aShot[6] != ""
+			cSource = readText(cFolder + "/" + aShot[3])
+			nAt = substr(cSource,aShot[6])
+			if nAt = 0
+				aResults + ("MARKER NOT FOUND " + aShot[4] + " in " + aShot[3])
+				loop
+			ok
+			cSource = left(cSource,nAt - 1) + aShot[7] + tail(cSource,nAt)
+			cScript = "_shot_" + aShot[3]
+			write(cFolder + "/" + cScript,cSource)
+			lTemp = true
+		ok
+		aResults + shootWindow(cFolder,cScript,cPng,aShot[5],"")
+		if lTemp
+			remove(cFolder + "/" + cScript)
+		ok
+		if cDelete != "" and fexists(cDelete)
+			remove(cDelete)
+		ok
+	next
 	return aResults

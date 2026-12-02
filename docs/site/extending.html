@@ -103,6 +103,9 @@ aDocProject = [
 <span class="k">func</span> <span class="f">makeGenerated</span>
 
 	writeText(hereFolder() + <span class="s">"/src/generated.html"</span>,<span class="s">"&lt;h2 id="</span> + <span class="s">'"generated"'</span> + <span class="s">"&gt;Made by the project&lt;/h2&gt;&lt;p&gt;This page was written by the function makeGenerated of docproject.ring.&lt;/p&gt;"</span>)</code></pre></div></details>
+<h2 id="more-keys">More keys<a class="anchor" href="#more-keys">#</a></h2>
+<div class="tablewrap"><table><thead><tr><th>Key</th><th>Meaning</th></tr></thead><tbody><tr><td><code>:placeholders</code></td><td>text replaced in every page (see above)</td></tr><tr><td><code>:errorsok</code></td><td>programs (paths from the root folder) that show Ring errors on purpose: no warning for them</td></tr><tr><td><code>:pdffolders</code></td><td><code>[ [folder, heading] ]</code>: the pages of a folder of the output (made by <code>:prebuild</code>) are the last parts of the PDF</td></tr><tr><td><code>:pdffiles</code></td><td>the folder of <code>cover.svg</code> (an <code>@IMAGE:logo.png@</code> in it is replaced by the image, next to the SVG)</td></tr><tr><td><code>:shotlist</code></td><td>extra screenshots for <code>ringdoc shoot</code>: a list, or the name of a function that returns it, of <code>[group, folder, program, png, delay, marker line, injected code, file to delete]</code></td></tr></tbody></table></div>
+<p>The project file and the files of <code>:load</code> are loaded at the top level, so the global variables that they set stay global.</p>
 <div class="pager"><a href="checking.html"><small>Previous</small>Checking the documentation</a><a class="next" href="theming.html"><small>Next</small>Templates and styles</a></div>
 <footer class="site">ringdoc - documentation made with ringdoc.</footer>
 </article>

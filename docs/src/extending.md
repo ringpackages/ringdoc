@@ -57,3 +57,15 @@ The word `nosearch` in the fourth item keeps a page out of the search index (an 
 `samples/UsingRingDoc/hello/docproject.ring` has a directive (`{{greeting:Ring}}`), a `:prebuild` function that writes a hidden HTML page, and the functions themselves:
 
 {{source:samples/UsingRingDoc/hello/docproject.ring}}
+
+## More keys
+
+| Key | Meaning |
+|---|---|
+| `:placeholders` | text replaced in every page (see above) |
+| `:errorsok` | programs (paths from the root folder) that show Ring errors on purpose: no warning for them |
+| `:pdffolders` | `[ [folder, heading] ]`: the pages of a folder of the output (made by `:prebuild`) are the last parts of the PDF |
+| `:pdffiles` | the folder of `cover.svg` (an `@IMAGE:logo.png@` in it is replaced by the image, next to the SVG) |
+| `:shotlist` | extra screenshots for `ringdoc shoot`: a list, or the name of a function that returns it, of `[group, folder, program, png, delay, marker line, injected code, file to delete]` |
+
+The project file and the files of `:load` are loaded at the top level, so the global variables that they set stay global.
