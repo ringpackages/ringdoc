@@ -541,7 +541,8 @@ func directiveHtml cCmd
 # (the expected output is written as the output shows it: ring demo.ring > demo.ring.expected, with <project> instead of the folder)
 func dpCheckOutput cRel,cText
 
-	if substr(cText,"Error (") > 0 and substr(cText,") :") > 0
+	# :errorsok of the project lists the programs that show errors on purpose
+	if substr(cText,"Error (") > 0 and substr(cText,") :") > 0 and find(dpGet(:errorsok,[]),cRel) = 0
 		aDpWarnings + ("the program " + cRel + " printed an error: " + left(cText,120))
 	ok
 	cExpected = rootFolder() + "/" + cRel + ".expected"
@@ -663,7 +664,10 @@ func dpCopyAssets
 	for cFile in ["style.css","site.js"]
 		cOwn = hereFolder() + "/assets/" + cFile
 		if fexists(cOwn)
-			writeText(cOut + "/" + cFile,readText(cOwn))
+			# the assets folder of the project can be the output folder: the file is already there
+			if substr(cOwn,"/./","/") != substr(cOut + "/" + cFile,"/./","/")
+				writeText(cOut + "/" + cFile,readText(cOwn))
+			ok
 		else
 			writeText(cOut + "/" + cFile,readText(dpPackageFolder() + "/assets/" + cFile))
 		ok

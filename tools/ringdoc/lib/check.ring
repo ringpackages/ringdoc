@@ -84,12 +84,26 @@ func checkTargets cText
 		for nPiece = 2 to nPieces
 			cPiece = aPieces[nPiece]
 			nQuote = substr(cPiece,'"')
-			if nQuote > 0
+			# only inside a tag (the text of a page can show href="..." as text)
+			if nQuote > 0 and checkInsideTag(aPieces[nPiece - 1])
 				aTargets + [cKind,left(cPiece,nQuote - 1)]
 			ok
 		next
 	next
 	return aTargets
+
+# is the end of the text inside a tag (the last < comes after the last >)?
+func checkInsideTag cText
+
+	for nChar = len(cText) to 1 step -1
+		c = cText[nChar]
+		if c = "<"
+			return true
+		but c = ">"
+			return false
+		ok
+	next
+	return false
 
 # "" when the link or the file is fine, else the problem
 func checkTarget cKind,cValue,cName,cDocs,aNames,aIds

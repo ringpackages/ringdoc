@@ -25,6 +25,28 @@ if isWindows() and len(aCliArgs) >= 1 and aCliArgs[1] = "shoot"
 	eval('load "' + cCliFolder + 'lib/shoot.ring"')
 ok
 
+# the project file and the files of its :load are loaded here, at the top level, so the global variables that they set stay global
+# (dpLoadProject skips what is loaded)
+cPreProject = "docproject.ring"
+for nPreArg = 2 to len(aCliArgs)
+	if hasSuffix(aCliArgs[nPreArg],".ring")
+		cPreProject = aCliArgs[nPreArg]
+	ok
+next
+cPreFull = cPreProject
+if not (substr(cPreProject,":") > 0 or left(cPreProject,1) = "/" or left(cPreProject,1) = "\")
+	cPreFull = currentdir() + "/" + cPreProject
+ok
+if len(aCliArgs) >= 1 and find(["build","pdf","check","shoot"],aCliArgs[1]) > 0 and fexists(cPreFull)
+	eval('load "' + substr(cPreFull,"\","/") + '"')
+	cDpLoaded = cPreFull
+	cPreHere = parentFolder(substr(cPreFull,"\","/"))
+	for cPreExtra in dpGet(:load,[])
+		eval('load "' + cPreHere + "/" + cPreExtra + '"')
+		aDpExtraLoaded + cPreExtra
+	next
+ok
+
 func main
 
 	cCommand = "help"
