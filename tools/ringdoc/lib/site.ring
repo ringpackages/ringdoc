@@ -370,6 +370,29 @@ func pageIsHidden aPage
 
 	return len(aPage) >= 4 and substr(aPage[4],"hidden") > 0
 
+# is the page marked nosearch (a fourth item with the word nosearch)? It is not in the search index
+func pageIsNoSearch aPage
+
+	return len(aPage) >= 4 and substr(aPage[4],"nosearch") > 0
+
+# The text replaced in the body of every page (after the Markdown): the key :placeholders of the project,
+# a list of [text, replacement] or the name of a function that returns that list (so the values can be computed)
+func dpPlaceholders cBody
+
+	xHolders = dpGet(:placeholders,[])
+	if isString(xHolders)
+		if xHolders = ""
+			return cBody
+		ok
+		cDpResult = ""
+		eval("cDpResult = " + xHolders + "()")
+		xHolders = cDpResult
+	ok
+	for aHolder in xHolders
+		cBody = substr(cBody,aHolder[1],aHolder[2])
+	next
+	return cBody
+
 # the pages that the navigation shows
 func navPages
 
@@ -686,10 +709,14 @@ func dpBuild cProjectFile,lRefresh
 			aMeta = aFront[1]
 			cBody = aFront[2]
 		ok
+		cBody = dpPlaceholders(cBody)
 		cTitle = metaGet(aMeta,"title",cTitle)
 		cLead = metaGet(aMeta,"lead","")
 		writeText(cDocs + "/" + cName + ".html",pageHtml(cName,cTitle,cLead,cBody,cName,"",true,""))
-		aIndex + dpSearchEntries(cName,cTitle,cBody)
+		# a page with the word nosearch (fourth item) is not in the search index
+		if not pageIsNoSearch(aDocPages[nPage])
+			aIndex + dpSearchEntries(cName,cTitle,cBody)
+		ok
 		nCount++
 	next
 	nEntries = 0

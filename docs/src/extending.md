@@ -46,6 +46,12 @@ A fourth item in a page makes it hidden:
 
 A hidden page is built, searched and can be linked, but it is not in the sidebar and not in the previous/next links. The PDF leaves hidden pages out unless the project has `:pdfhidden = true`.
 
+The word `nosearch` in the fourth item keeps a page out of the search index (an index page of links, for example). Words can be joined: `"hidden nosearch"`.
+
+## Placeholders
+
+`:placeholders` is a list of `[text, replacement]` pairs applied to the body of every page after the Markdown, or the name of a function that returns such a list, so the values can be computed.
+
 ## The example
 
 `samples/UsingRingDoc/hello/docproject.ring` has a directive (`{{greeting:Ring}}`), a `:prebuild` function that writes a hidden HTML page, and the functions themselves:
