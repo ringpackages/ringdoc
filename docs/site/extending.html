@@ -63,7 +63,7 @@
 <p>A fourth item in a page makes it hidden:</p>
 <div class="code"><div class="bar"><span class="dots"><i></i><i></i><i></i></span><span>Ring</span><button class="copy" type="button">Copy</button></div><pre><code>[<span class="s">"api-system"</span>,<span class="s">"System"</span>,<span class="s">"API"</span>,<span class="s">"hidden"</span>]</code></pre></div>
 <p>A hidden page is built, searched and can be linked, but it is not in the sidebar and not in the previous/next links. The PDF leaves hidden pages out unless the project has <code>:pdfhidden = true</code>.</p>
-<p>The word <code>nosearch</code> in the fourth item keeps a page out of the search index (an index page of links, for example). Words can be joined: <code>"hidden nosearch"</code>.</p>
+<p>The word <code>nosearch</code> in the fourth item keeps a page out of the search index (an index page of links, for example). The word <code>nopager</code> leaves the previous/next links off a page. Words can be joined: <code>"hidden nosearch"</code>.</p>
 <h2 id="placeholders">Placeholders<a class="anchor" href="#placeholders">#</a></h2>
 <p><code>:placeholders</code> is a list of <code>[text, replacement]</code> pairs applied to the body of every page after the Markdown, or the name of a function that returns such a list, so the values can be computed.</p>
 <h2 id="the-example">The example<a class="anchor" href="#the-example">#</a></h2>

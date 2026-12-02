@@ -455,7 +455,11 @@ func pageHtml cName,cTitle,cLead,cBody,cCurrent,cRoot,lToc,cHeading
 		ok
 		cHead = "<h1>" + esc(cShown) + "</h1>" + cLeadHtml
 	ok
-	if n = 0
+	lNoPager = false
+	if n > 0
+		lNoPager = len(aNavPages[n]) >= 4 and substr(aNavPages[n][4],"nopager") > 0
+	ok
+	if n = 0 or lNoPager
 		cPrev = ""
 		cNext = ""
 	ok

@@ -46,7 +46,7 @@ A fourth item in a page makes it hidden:
 
 A hidden page is built, searched and can be linked, but it is not in the sidebar and not in the previous/next links. The PDF leaves hidden pages out unless the project has `:pdfhidden = true`.
 
-The word `nosearch` in the fourth item keeps a page out of the search index (an index page of links, for example). Words can be joined: `"hidden nosearch"`.
+The word `nosearch` in the fourth item keeps a page out of the search index (an index page of links, for example). The word `nopager` leaves the previous/next links off a page. Words can be joined: `"hidden nosearch"`.
 
 ## Placeholders
 
