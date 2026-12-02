@@ -125,6 +125,8 @@ article .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
 article h2 { font-size: 1.65rem; margin: 52px 0 12px; letter-spacing: -.01em; padding-top: 6px; }
 article h2::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: 28px; }
 article h2:first-of-type::before { display: none; }
+/* a page that starts with a heading of the second level (the home page has no title above it) */
+article > h2:first-child { margin-top: 0; }
 article h3 { font-size: 1.2rem; margin: 32px 0 6px; }
 article h4 { font-size: 1rem; margin: 22px 0 4px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; }
 article p { margin: 12px 0; }
