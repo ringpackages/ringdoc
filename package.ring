@@ -2,14 +2,14 @@ aPackageInfo = [
 	:name = "ringdoc",
 	:description = "Documentation generator for Ring packages: HTML site from Markdown, with the source and real output of Ring programs",
 	:folder = "ringdoc",
-	:developer = "Mahmoud Fayed",
-	:email = "msfclipper@yahoo.com",
+	:developer = "AuthorName",
+	:email = "AuthorEmail",
 	:license = "MIT License",
-	:version = "1.0.3",
+	:version = "1.0.4",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "1.0.3",
+			:version = "1.0.4",
 			:branch = "master"
 		]
 	],
