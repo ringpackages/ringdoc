@@ -5,11 +5,11 @@ aPackageInfo = [
 	:developer = "AuthorName",
 	:email = "AuthorEmail",
 	:license = "MIT License",
-	:version = "1.0.6",
+	:version = "1.0.7",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "1.0.6",
+			:version = "1.0.7",
 			:branch = "master"
 		]
 	],
@@ -30,7 +30,6 @@ aPackageInfo = [
 		"docs/src/reference.md",
 		"docs/src/tests.md",
 		"docs/src/theming.md",
-		"package.ring",
 		"setup.ring",
 		"uninstall.ring"
 	],
