@@ -5,11 +5,11 @@ aPackageInfo = [
 	:developer = "Mahmoud Fayed",
 	:email = "msfclipper@yahoo.com",
 	:license = "MIT License",
-	:version = "1.0.2",
+	:version = "1.0.3",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "1.0.2",
+			:version = "1.0.3",
 			:branch = "master"
 		]
 	],
@@ -40,7 +40,6 @@ aPackageInfo = [
 		"uninstall.ring"
 	],
 	:windowsfiles = 	[
-		"bin/ringdoc.exe"
 	],
 	:linuxfiles = 	[
 
@@ -58,6 +57,7 @@ aPackageInfo = [
 
 	],
 	:ringfolderfiles = 	[
+		"bin/ringdoc.exe",
 		"samples/UsingRingDoc/hello/demo.ring",
 		"samples/UsingRingDoc/hello/docproject.ring",
 		"samples/UsingRingDoc/hello/hello.ring",
@@ -85,7 +85,6 @@ aPackageInfo = [
 		"tools/ringdoc/templates/pdfdoc.template"
 	],
 	:windowsringfolderfiles = 	[
-		"bin/ringdoc.exe"
 	],
 	:linuxringfolderfiles = 	[
 
