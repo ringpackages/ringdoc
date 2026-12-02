@@ -5,7 +5,13 @@ lead: Make a documentation project, build it, and open the site.
 
 ## Install
 
-`ringpm install ringdoc` copies the package into the Ring folder: the program `ringdoc.exe` (made with Ring2EXE) goes to `ring/bin`, and its files to `ring/tools/ringdoc`. Then `ringdoc build` works from any folder.
+Install the package with **RingPM**, the Ring package manager, in one step:
+
+```bash
+ringpm install ringdoc from ringpackages
+```
+
+That is all. RingPM copies the package into the Ring folder: the program `ringdoc.exe` (made with Ring2EXE) goes to `ring/bin`, and its files to `ring/tools/ringdoc`. Then `ringdoc build` works from any folder.
 
 The program finds its own files from its place: `ringdoc.exe` in `ring/bin` uses `ring/tools/ringdoc`, and `ring tools/ringdoc/ringdoc.ring` (from the source folder) uses the folder of the script. The Ring interpreter for the programs of `{{output:}}` is `ring/bin/ring` next to a `ringdoc.exe`, the running interpreter otherwise, or `:ringexe` of the project.
 
