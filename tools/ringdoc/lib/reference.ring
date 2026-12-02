@@ -5,7 +5,7 @@
 #     {{package:package.ring files}}          the same and the list of the files of the package
 #     {{index:file.ring other.ring}}          an alphabetical list of the names, linked to the entries of {{reference:}} on the same page
 #
-# A comment is the lines that start with # or // just above a function, a class or an attribute (a blank line ends it).
+# A comment is the lines that start with # or //, or a block comment /* ... */, just above a function, a class or an attribute (a blank line ends it).
 # After the first class line every func is a method of the class (the order of Ring: statements, functions, classes).
 # The members after the word private are left out, and so are the names listed in :hide of the project.
 
@@ -21,9 +21,31 @@ func refParse cText
 	cClass = ""
 	lPrivate = false
 	lMethods = false
+	lBlock = false
 	aLines = splitLines(cText)
 	for cLine in aLines
 		cS = pyStrip(cLine)
+		# a block comment /* ... */ just above a function is a comment too (the lines between are its text)
+		if lBlock or left(cS,2) = "/*"
+			if not lBlock
+				aComment = []
+				cS = pyStrip(tail(cS,3))
+			ok
+			lBlock = true
+			lEnd = false
+			nEnd = substr(cS,"*/")
+			if nEnd > 0
+				cS = pyStrip(left(cS,nEnd - 1))
+				lEnd = true
+			ok
+			if cS != ""
+				aComment + cS
+			ok
+			if lEnd
+				lBlock = false
+			ok
+			loop
+		ok
 		if cS = ""
 			aComment = []
 			loop
