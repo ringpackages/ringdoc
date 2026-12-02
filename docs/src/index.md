@@ -3,7 +3,7 @@ title: Overview
 lead: ringdoc makes the documentation of a Ring package, a static HTML site and a PDF, from Markdown pages and the Ring source itself.
 ---
 
-## What it is
+## Introduction
 
 ringdoc is written in plain Ring. It is the documentation tool of RingDotNet, made general: the project (name, pages, folders) is described in one Ring file, `docproject.ring`, and every package can have its own site.
 
