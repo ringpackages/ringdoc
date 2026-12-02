@@ -5,20 +5,15 @@ aPackageInfo = [
 	:developer = "AuthorName",
 	:email = "AuthorEmail",
 	:license = "MIT License",
-	:version = "1.0.5",
+	:version = "1.0.6",
 	:ringversion = "1.28",
 	:versions = 	[
 		[
-			:version = "1.0.5",
+			:version = "1.0.6",
 			:branch = "master"
 		]
 	],
 	:libs = 	[
-		[
-			:name = "",
-			:version = "",
-			:providerusername = ""
-		]
 	],
 	:files = 	[
 		"README.md",
